@@ -1,0 +1,66 @@
+/* Lighting is confined to the backdrop. Provider files keep their native colors. */
+.artwork-face { position: absolute; inset: 0; }
+.artwork[data-studio] {
+  display: grid;
+  place-items: center;
+  background: var(--ground, var(--artwork-background));
+}
+.artwork[data-studio]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--texture) center / cover;
+  mix-blend-mode: screen;
+  opacity: var(--light, .55);
+}
+[data-studio="gift"] { --texture: url('/assets/storefront/studio/gift.webp'); }
+[data-studio="media"] { --texture: url('/assets/storefront/studio/media.webp'); }
+[data-studio="gaming"] { --texture: url('/assets/storefront/studio/gaming.webp'); }
+[data-studio="creative"] { --texture: url('/assets/storefront/studio/creative.webp'); }
+[data-studio] .artwork-image { padding: 0; inset: 0; margin: auto; width: var(--mark-size); height: var(--mark-size); }
+[data-studio] { --mark-size: calc(100% - 2 * var(--inset, 24%)); }
+[data-studio="gift"] .artwork-face {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 1.586;
+  border-radius: 6% / 9.5%;
+  background: linear-gradient(120deg, #ffffff18, transparent 48%, #0001), var(--card, var(--artwork-background));
+  box-shadow: inset 0 0 0 1px #ffffff35, 0 2px 3px #0002, 0 12px 22px #0004;
+}
+[data-studio="gift"] .artwork-image { padding: 0; inset: 0; width: 74%; height: 74%; }
+[data-provider="steam"] { --ground: linear-gradient(125deg,#14466c,#001232); --card: linear-gradient(145deg,#213448,#101820); }
+[data-provider="psn"] { --ground: linear-gradient(135deg,#004dc1,#010b43); }
+[data-provider="xbox"] { --ground: linear-gradient(135deg,#138622,#002900); }
+[data-provider="nintendo"] { --ground: linear-gradient(135deg,#92000d,#fa2929); }
+[data-provider="apple"] { --ground: linear-gradient(125deg,#8fbdfc,#cca2f7,#ffaf99); }
+[data-provider="apple"][data-studio] .artwork-image { inset: -14% 0; height: 128%; width: 100%; }
+[data-provider="googleplay"] { --ground: linear-gradient(135deg,#087ddd,#04ae84); }
+[data-provider="roblox"] { --ground: linear-gradient(135deg,#383e4a,#151823); }
+[data-provider="razer"] { --ground: linear-gradient(145deg,#208d06,#041508); }
+[data-provider="game-pass-ultimate"] { --ground: linear-gradient(130deg,#00240f,#010803 65%); --inset: 9%; --light: .28; }
+.brand-logo[data-provider="game-pass-ultimate"], .artwork[data-provider="game-pass-ultimate"]:not([data-studio]) { background: #050b06; }
+[data-provider="playstation-plus"] { --ground: linear-gradient(130deg,#ffe29b,#fff 63%,#fff2c1); --inset: 10%; }
+[data-provider="nintendo-switch-online"] { --ground: linear-gradient(130deg,#ff0017,#a9000e); --inset: 12%; }
+[data-provider="ea-play"] { --ground: linear-gradient(135deg,#170905,#08081c); --inset: 16%; --light: .32; }
+[data-provider="discord-nitro"] { --ground: linear-gradient(135deg,#4644ec,#ae52cd,#f274a7); }
+[data-provider="netflix"] { --ground: linear-gradient(145deg,#490305,#040305 60%); --light: .32; }
+[data-provider="spotify-premium"] { --ground: linear-gradient(145deg,#05351e,#010f0c); --light: .32; }
+[data-provider="disney-plus"] { --ground: linear-gradient(140deg,#057e89,#02223f); --inset: 15%; }
+[data-provider="youtube-premium"] { --ground: linear-gradient(130deg,#340514,#0e0711); --inset: 19%; --light: .36; }
+[data-provider="crunchyroll-premium"] { --ground: linear-gradient(135deg,#ffb634,#ff4100); }
+[data-provider="apple-music"] { --ground: linear-gradient(135deg,#500836,#ff6e82); }
+[data-provider="microsoft-365"] { --ground: linear-gradient(145deg,#e3f6ff,#fff 62%,#a7cff7); --inset: 14%; }
+[data-provider="canva-pro"] { --ground: linear-gradient(135deg,#00c4cc,#5531fe,#941ee6); }
+[data-provider="adobe-creative-cloud"] { --ground: linear-gradient(135deg,#ff7000,#df265c,#3511db); }
+[data-provider="nordvpn"] { --ground: linear-gradient(135deg,#467dfd,#0c1953); }
+[data-studio]:is([data-provider="apple-music"],[data-provider="crunchyroll-premium"],[data-provider="canva-pro"],[data-provider="nordvpn"]) .artwork-image {
+  padding: 0;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: 48%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 22%;
+  box-shadow: 0 8px 20px #0b002430;
+}

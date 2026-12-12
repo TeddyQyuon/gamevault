@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Heart, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { useWishlist } from '../../context/WishlistContext.jsx'
 import { displayOffer, variantInStock } from '../../utils/stock.js'
+import { brandFor } from '../../data/brands.js'
 import Artwork from '../ui/Artwork.jsx'
 import { formatPrice } from '../../utils/format.js'
 import useReducedMotion from '../../hooks/useReducedMotion.js'
@@ -47,6 +48,7 @@ export default function HeroCarousel({ products, loading = false }) {
       </section>
     )
   }
+  const banner = brandFor(selected)?.hero
   const offer = displayOffer(selected)
   const saved = has(selected.id)
   const url = `/products/${selected.slug}`
@@ -74,7 +76,9 @@ export default function HeroCarousel({ products, loading = false }) {
           aria-label={`${(active % count) + 1} of ${count}: ${selected.title}`}>
           <Link className="home-hero-art" key={selected.id} to={url} aria-label={`Explore ${selected.title}`}
             data-art={selected.art} tabIndex={-1}>
-            <Artwork artKey={selected.art} title={selected.title} src={selected.artworkPath} eager fit="cover" decorative />
+            {banner
+              ? <img className="hero-landscape" src={banner} alt="" width="1920" height="620" fetchPriority="high" />
+              : <Artwork product={selected} src={selected.artworkPath} eager fit="contain" decorative />}
           </Link>
           <div className="home-hero-copy">
             <p className="eyebrow">Featured game</p>

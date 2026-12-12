@@ -119,7 +119,7 @@ export default function Subscriptions() {
                 to={`/products/${product?.slug || service.id}`}
                 className="subscription-service-tile"
               >
-                <BrandLogo brand={service.art} size={48} tile decorative />
+                <BrandLogo brand={service.art} size={48} decorative />
                 <span>
                   <strong>{service.label}</strong>
                   <small>{product ? `From ${formatPrice(priceFor(product))}` : 'View offer'}</small>

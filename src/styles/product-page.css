@@ -3,8 +3,9 @@
 .product-main-column { min-width: 0; }
 .product-art-panel { display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-lg, 16px); background: var(--color-elevated); border: 1px solid var(--color-border); min-height: 440px; }
 .product-art-panel .artwork { width: 100%; }
-.product-art-panel--game { padding: 28px; background: var(--color-navy, var(--color-text)); }
-.product-art-panel--game > * { max-width: 340px; width: 100%; box-shadow: var(--shadow-card); border-radius: var(--radius-md, 12px); overflow: hidden; }
+.product-art-panel--game { position: relative; isolation: isolate; padding: 28px; background: #080f1a; }
+.game-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .58; filter: blur(20px); transform: scale(1.12); z-index: -1; }
+.product-art-panel--game > .artwork { max-width: 340px; width: 100%; box-shadow: 0 12px 30px #0009, 0 0 0 1px #ffffff30; border-radius: var(--radius-md, 12px); overflow: hidden; }
 .product-art-panel--brand > * { width: 100%; max-width: 100%; }
 .product-information { margin-top: 24px; }
 .product-tab-panel { margin-top: 12px; padding: 28px; color: var(--color-muted); font-size: 14px; line-height: 1.8; }
@@ -58,7 +59,7 @@
   .product-buy-box { padding: 24px; top: 148px; }
   .product-art-panel { min-height: 340px; }
   .product-art-panel--game { padding: 20px; }
-  .product-art-panel--game > * { max-width: 280px; }
+  .product-art-panel--game > .artwork { max-width: 280px; }
 }
 @media (max-width: 767px) {
   .product-page { padding-bottom: calc(var(--purchase-bar-height) + env(safe-area-inset-bottom, 0px)); }
@@ -66,9 +67,8 @@
   .product-main-column { width: 100%; display: contents; }
   .product-art-panel { width: 100%; min-height: 0; order: 0; }
   .product-art-panel--game { padding: 16px; }
-  .product-art-panel--game > * { max-width: clamp(130px, 24vh, 195px); }
-  .product-art-panel--brand { max-height: 330px; }
-  .product-art-panel--brand > * { max-width: 260px; }
+  .product-art-panel--game > .artwork { max-width: clamp(130px, 24vh, 195px); }
+  .product-art-panel--brand .artwork { aspect-ratio: 3 / 2 !important; }
   .product-buy-box { position: static; width: 100%; padding: 24px 20px; order: 1; }
   .product-information { width: 100%; order: 2; margin-top: 0; }
   .product-tab-panel { padding: 22px 20px; }

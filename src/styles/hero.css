@@ -36,20 +36,30 @@
 }
 .home-hero-art {
   position: absolute;
-  inset: 0 0 0 28%;
+  inset: 0;
   z-index: -1;
 }
 .home-hero-art .artwork { height: 100%; }
-.home-hero-art .artwork-image { object-position: 50% 63%; }
-.home-hero-art[data-art="black-myth-wukong"] .artwork-image { object-position: 50% 20%; }
-.home-hero-art[data-art="cyberpunk-2077"] .artwork-image { object-position: 50% 9%; }
-.home-hero-art[data-art="baldurs-gate-3"] .artwork-image { object-position: 50% 52%; }
+.hero-landscape {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 44%) top;
+}
 .home-hero-art::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,#0b1422 0%,#0b1422dc 18%,#0b142244 49%,transparent 76%),
-    linear-gradient(0deg,#050b1877,transparent 45%);
+  background: linear-gradient(90deg, #0b1422 0%, #0b1422ed 25%, #0b1422ba 40%, transparent 68%),
+    linear-gradient(0deg, #050b1888, transparent 28%);
+}
+/* Keep the focal point clear of both the copy and the controls. */
+@media (min-width: 681px) {
+  .home-hero-art[data-art="elden-ring"] { --focus: 18%; left: 16%; }
+  .home-hero-art[data-art="baldurs-gate-3"] { --focus: 0%; left: 46%; }
+  .home-hero-art[data-art="baldurs-gate-3"]::after {
+    background: linear-gradient(90deg, #0b1422, transparent 28%), linear-gradient(0deg, #050b1899, transparent 30%);
+  }
 }
 .home-hero-copy { width: 51%; }
 .home-hero .eyebrow { display: flex; align-items: center; gap: 12px; color: #b3d1ff; font-size: 11px; letter-spacing: .16em; }
@@ -88,9 +98,6 @@
 .hero-picks .artwork { flex: 0 0 clamp(40px, 3.7vw, 50px); border-radius: 6px; }
 .hero-picks strong { display: block; letter-spacing: -.02em; font-size: 15px; line-height: 1.3; }
 .hero-picks small { display: block; margin-top: 6px; color: var(--color-muted); font-size: 12px; }
-@media (min-width: 1101px) {
-  .home-hero-art[data-art="elden-ring"] .artwork-image { object-position: 50% 77%; }
-}
 @media (max-width: 1100px) {
   .home-hero { gap: 10px; }
   .hero-picks button { gap: 10px; padding: 8px; }
@@ -99,18 +106,24 @@
   .home-hero-copy { width: 63%; }
   .home-hero-price { font-size: 17px; margin: 0; }
   .home-hero-description { max-width: 31ch; }
-  .home-hero-art::after { background: linear-gradient(90deg,#0b1422,#0b1422c2 32%,transparent 95%); }
+  .home-hero-art { --focus: 50%; }
+  .home-hero-art:where([data-art="cyberpunk-2077"])::after {
+    background: linear-gradient(90deg, #0b1422 2%, #0b1422da 41%, transparent 64%);
+  }
 }
 @media (max-width: 900px) {
   .hero-picks { display: none; }
 }
 @media (max-width: 680px) {
-  .home-hero { --stage-height: 390px; }
-  .home-hero-slide { align-items: flex-end; padding: 160px 18px 20px; }
+  .home-hero { --stage-height: 410px; }
+  .home-hero-slide { align-items: flex-end; padding: 206px 18px 20px; }
   .home-hero-copy { width: 100%; }
-  .home-hero-art { inset: 0 0 17%; }
-  .home-hero-art::after { background: linear-gradient(0deg,#0b1422 1%,#0b1422de 20%,transparent 73%); }
-  .home-hero-buttons { top: 10px; right: 10px; bottom: auto; gap: 4px; }
+  .home-hero-art { inset: 0 0 auto; height: 252px; --focus: 50%; }
+  .home-hero-art[data-art="black-myth-wukong"] { --focus: 79%; }
+  .home-hero-art[data-art="cyberpunk-2077"] { --focus: 73%; }
+  .home-hero-art[data-art="baldurs-gate-3"] { --focus: 1%; }
+  .home-hero-art[data-art]::after { background: linear-gradient(0deg,#0b1422 1%,#0b1422de 20%,transparent 73%); }
+  .home-hero-buttons { top: 151px; right: 12px; bottom: auto; gap: 4px; }
   .home-hero-buttons span, .home-hero-description { display: none; }
   .home-hero h1 { font-size: clamp(2rem, 8vw, 2.55rem); }
   .home-hero .eyebrow { font-size: 10px; margin-bottom: 7px; }
@@ -120,10 +133,8 @@
   .home-hero-price { margin-left: auto; }
   .home-hero-price span { display: block; font-size: 11px; }
   .home-hero-price small { display: none; }
-  .home-hero-art[data-art="elden-ring"] .artwork-image { object-position: center 64%; }
 }
 @media (max-width: 360px) {
-  .home-hero-art[data-art="elden-ring"] .artwork-image { object-position: center 89%; }
   .home-hero-actions .btn-primary svg { display: none; }
 }
 .home-brands {

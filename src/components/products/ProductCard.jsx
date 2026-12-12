@@ -39,23 +39,23 @@ export function ProductCard({ product }) {
     <article className={`market-product-card ${game ? 'product-card--game' : 'product-card--brand'} ${inStock ? '' : 'product-card--unavailable'}`}>
       <div className="product-image-wrap">
         <Link to={`/products/${product.slug}`} className="product-art-link" aria-label={`View ${product.title}`}>
-          <Artwork artKey={product.art} title={product.title} ratio={game ? '2/3' : '1/1'} src={product.artworkPath} fit={product.artworkFit} />
+          <Artwork showcase artKey={product.art} title={product.title} ratio={game ? '2/3' : '1/1'} src={product.artworkPath} fit={product.artworkFit} />
         </Link>
-        {!!discount && <span className="product-discount">−{discount}%</span>}
-        <button type="button" className={`product-heart ${wished ? 'wished' : ''}`}
-          onClick={() => toggle(product.id)}
-          aria-label={`${wished ? 'Remove' : 'Save'} ${product.title} ${wished ? 'from' : 'to'} wishlist`}
-          aria-pressed={wished}>
-          <Heart size={18} fill={wished ? 'currentColor' : 'none'} aria-hidden="true" />
-        </button>
-        {!inStock && <span className="product-unavailable-label">Unavailable</span>}
       </div>
       <div className="product-card-body">
         <div className="product-card-meta">
-          <span className="product-card-type">{game ? 'Game' : product.category === 'subscriptions' ? 'Membership' : 'Gift card'}</span>
-          {platforms.length > 0 && <span className="product-platforms" aria-label="Platforms">
+          {!inStock ? <span className="product-unavailable-label">Unavailable</span>
+            : discount ? <span className="product-discount">−{discount}%</span>
+              : <span className="product-card-type">{game ? 'Game' : product.category === 'subscriptions' ? 'Membership' : 'Gift card'}</span>}
+          {inStock && platforms.length > 0 && <span className="product-platforms" aria-label="Platforms">
             {platforms.slice(0, 3).map(platform => <BrandLogo key={platform.id} brand={platform} size={22} />)}
           </span>}
+          <button type="button" className={`product-heart ${wished ? 'wished' : ''}`}
+            onClick={() => toggle(product.id)}
+            aria-label={`${wished ? 'Remove' : 'Save'} ${product.title} ${wished ? 'from' : 'to'} wishlist`}
+            aria-pressed={wished}>
+            <Heart size={18} fill={wished ? 'currentColor' : 'none'} aria-hidden="true" />
+          </button>
         </div>
         <Link className="product-title" to={`/products/${product.slug}`}><h3>{product.title}</h3></Link>
         <p className="product-card-region"><Globe size={12} aria-hidden="true" />{product.regions?.join(' · ') || 'See region details'}</p>

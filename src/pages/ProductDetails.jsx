@@ -10,7 +10,7 @@ import { Price, QtySelector } from '../components/ui/displays.jsx'
 import { EmptyState, ProductGridSkeleton, Tabs } from '../components/ui/feedback.jsx'
 import { ProductCard } from '../components/products/ProductCard.jsx'
 import BrandLogo from '../components/ui/BrandLogo.jsx'
-import { platformBrandsFor } from '../data/brands.js'
+import { brandFor, platformBrandsFor } from '../data/brands.js'
 import Rail from '../components/ui/Rail.jsx'
 import SectionHeader from '../components/ui/SectionHeader.jsx'
 import { useCart } from '../context/CartContext.jsx'
@@ -105,6 +105,7 @@ export default function ProductDetails() {
       ? 'Your activation code is available in your order vault after confirmed payment.'
       : 'Check the redemption instructions and supported region for this offer before purchasing.'
   const platforms = platformBrandsFor(product)
+  const banner = brandFor(product)?.hero
   const isGame = product.category === 'games'
   const redeemSteps = product.redemption.map(step => coded ? step : step.replace(/instantly/gi, 'after confirmed payment'))
 
@@ -114,7 +115,8 @@ export default function ProductDetails() {
       <div className="product-layout">
         <div className="product-main-column">
           <div className={`product-art-panel ${isGame ? 'product-art-panel--game' : 'product-art-panel--brand'}`}>
-            <Artwork artKey={product.art} title={product.title} src={product.artworkPath} fit={product.artworkFit} ratio={isGame ? '2/3' : '1/1'} eager />
+            {isGame && banner && <img className="game-scene" src={banner} width="1920" height="620" alt="" />}
+            <Artwork showcase artKey={product.art} title={product.title} src={product.artworkPath} fit={product.artworkFit} ratio={isGame ? '2/3' : '1/1'} eager />
           </div>
           <section className="product-information" aria-label="Product information">
             <Tabs active={tab} onChange={setTab} tabs={[

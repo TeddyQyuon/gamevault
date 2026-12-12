@@ -17,7 +17,7 @@ const providers = [
   entry('disney-plus', 'Disney+', 'official/disney.png', '#040714', 'Video & streaming', 'video', 'https://cnbl-cdn.bamgrid.com/assets/3e17693b8248ad37a66f8d92439647627185b4da03e64e88c0b6edc7fb67fb7f/original', '12%'),
   entry('youtube-premium', 'YouTube', 'official/youtube.png', '#ffffff', 'Video & streaming', 'video', 'https://www.gstatic.com/marketing-cms/89/d9/cf95c4f345709f4998dc581221b0/youtube-icon.zip', '12%'),
   entry('crunchyroll-premium', 'Crunchyroll', 'official/crunchyroll.jpg', '#ffffff', 'Video & streaming', 'video', 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/51/e2/8f/51e28f69-7bc1-d9e1-5c7e-d636f53ed0d2/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg', '0%'),
-  entry('apple-music', 'Apple Music', 'official/apple-music.png', '#ffffff', 'Music', 'music', 'https://www.apple.com/v/apple-music/ah/images/overview/apple_music_app_icon__ehrv06ssfpea_large.png', '12%'),
+  entry('apple-music', 'Apple Music', 'official/apple-music.jpg', '#ffffff', 'Music', 'music', 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fb/67/9a/fb679a0e-0a7d-46e2-9090-d9d990e49011/Placeholder.mill/512x512bb.jpg', '0%'),
   entry('microsoft-365', 'Microsoft 365', 'official/microsoft365.png', '#ffffff', 'Software', 'software', 'https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png', '8%'),
   entry('canva-pro', 'Canva', 'official/canva.jpg', '#ffffff', 'Software', 'software', 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b3/61/b0/b361b0a6-4295-6738-be3d-0f97418cfbf9/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg', '0%'),
   entry('adobe-creative-cloud', 'Adobe', 'official/adobe.svg', '#ffffff', 'Software', 'software', 'https://www.adobe.com/cc-shared/assets/img/product-icons/svg/creative-cloud.svg', '18%'),
@@ -50,7 +50,8 @@ export const GAME_ART = [
   ['resident-evil-4', 'Resident Evil 4', 2050650],
   ['doom-eternal', 'DOOM Eternal', 782330],
 ].map(([id, name, appId]) => ({
-  id, name, appId, logo: A + `games/${id}.jpg`, hero: A + `games/${id}-header.jpg`,
+  id, name, appId, logo: A + `games/${id}.jpg`, cover: A + `games/${id}-cover.webp`,
+  hero: A + `games/${id}-wide.webp`,
   background: 'var(--color-artwork)', fit: 'cover', padding: '0%', tag: 'PC game', group: 'games',
   source: `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/library_600x900.jpg`,
 }))
@@ -89,7 +90,7 @@ export const LEGACY_PROVIDER_ASSETS = Object.freeze({
   "/assets/storefront/disney.svg": "/assets/storefront/official/disney.png",
   "/assets/storefront/youtube.svg": "/assets/storefront/official/youtube.png",
   "/assets/storefront/crunchyroll.svg": "/assets/storefront/official/crunchyroll.jpg",
-  "/assets/storefront/apple-music.svg": "/assets/storefront/official/apple-music.png",
+  "/assets/storefront/apple-music.svg": "/assets/storefront/official/apple-music.jpg",
   "/assets/storefront/microsoft365.svg": "/assets/storefront/official/microsoft365.png",
   "/assets/storefront/canva.svg": "/assets/storefront/official/canva.jpg",
   "/assets/storefront/adobe.svg": "/assets/storefront/official/adobe.svg",

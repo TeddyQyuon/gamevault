@@ -1,5 +1,5 @@
 // GameVault offline storefront. API responses and private order data are never cached.
-const CACHE_NAME = 'gamevault-v7'
+const CACHE_NAME = 'gamevault-v8'
 const PRECACHE_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable.png']
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.allSettled(PRECACHE_ASSETS.map(asset => cache.add(asset)))))

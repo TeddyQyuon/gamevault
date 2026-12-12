@@ -156,3 +156,39 @@ describe('complete native artwork registry', () => {
     for (const product of PRODUCTS) assert.ok(!product.artworkPath || product.artworkPath.startsWith('/'), product.title)
   })
 })
+
+describe('publisher artwork variants', () => {
+  const sources = JSON.parse(fs.readFileSync(path.join(rootDir, 'public/assets/storefront/sources.json'), 'utf8'))
+
+  it('provides every game with verified desktop covers and text-free landscape art', () => {
+    for (const game of PRODUCTS.filter(p => p.category === 'games')) {
+      const brand = brandFor(game)
+      assert.equal(resolveArtworkSource(game.artworkPath, game.art), brand.logo)
+      for (const [file, asset, width, height] of [
+        [brand.cover, 'library_600x900_2x.jpg', 600, 900],
+        [brand.hero, 'library_hero.jpg', 1920, 620],
+      ]) {
+        const source = sources.find(item => item.file === file)
+        assert.equal(source?.source, `https://cdn.cloudflare.steamstatic.com/steam/apps/${brand.appId}/${asset}`, file)
+        const bytes = fs.readFileSync(path.join(rootDir, 'public', file))
+        assert.equal(createHash('sha256').update(bytes).digest('hex'), source.sha256, file)
+        assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+        assert.equal(bytes.toString('ascii', 12, 16), 'VP8 ')
+        assert.equal(bytes.readUInt16LE(26) & 0x3fff, width, file)
+        assert.equal(bytes.readUInt16LE(28) & 0x3fff, height, file)
+      }
+    }
+  })
+
+  it('resolves all seeded digital items to native logos with local studio backdrops', () => {
+    for (const item of PRODUCTS.filter(p => p.category !== 'games')) {
+      const file = resolveArtworkSource(item.artworkPath, item.art)
+      assert.equal(file, brandFor(item).logo, item.title)
+      assert.match(file, /^\/assets\/storefront\/official\//)
+    }
+    for (const plate of ['gift', 'gaming', 'media', 'creative']) {
+      const file = path.join(rootDir, 'public/assets/storefront/studio', plate + '.webp')
+      assert.equal(fs.readFileSync(file).toString('ascii', 8, 12), 'WEBP')
+    }
+  })
+})
