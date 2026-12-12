@@ -1,11 +1,27 @@
-import { Outlet, useLocation } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import { Toasts } from '../ui/feedback.jsx'
 import CartDrawer from '../cart/CartDrawer.jsx'
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, search, hash } = useLocation()
+  const navigation = useNavigationType()
+  const page = new URLSearchParams(search).get('page')
+  const previous = useRef(null)
+  useLayoutEffect(() => {
+    const key = JSON.stringify([pathname, page, hash])
+    if (previous.current === key) return
+    previous.current = key
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView()
+      return
+    }
+    if (navigation === 'POP') return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    document.getElementById('main')?.focus({ preventScroll: true })
+  }, [pathname, page, hash, navigation])
   const home = pathname === '/'
   const calm = pathname.startsWith('/checkout') || pathname.startsWith('/orders')
   return (

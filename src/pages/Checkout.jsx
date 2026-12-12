@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { KeyRound, Lock, Mail, ShieldCheck } from 'lucide-react'
 import { useCart } from '../context/CartContext.jsx'
-import { useSession, useStripeMode } from '../context/SessionContext.jsx'
+import { useSession } from '../context/SessionContext.jsx'
 import { useToast } from '../context/ToastContext.jsx'
 import { Breadcrumbs, Field } from '../components/ui/controls.jsx'
 import { EmptyState } from '../components/ui/feedback.jsx'
@@ -23,18 +23,25 @@ export default function Checkout() {
   // NOTE: the cart is intentionally NOT cleared here — only the success page
   // removes purchased lines after the backend confirms payment.
   const { lines, ready } = useCart()
-  const { status, profile } = useSession()
+  const { status, profile, guestOnly } = useSession()
   const { notify } = useToast()
   // Fail-safe: test wording ONLY when test-mode is confirmed (see hook).
-  const testMode = useStripeMode() === 'test-mode'
+  const [health, setHealth] = useState(null)
+  const testMode = health?.stripe === 'test-mode'
 
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', country: 'Singapore' })
   const [errors, setErrors] = useState({})
   const [promo, setPromo] = useState('')
   const [applied, setApplied] = useState('')
   const [serverQuote, setServerQuote] = useState(null)
-  const [paymentsReady, setPaymentsReady] = useState(true)
-  useEffect(() => { apiGet('/api/health').then(data => setPaymentsReady(Boolean(data.checkoutReady))).catch(() => setPaymentsReady(true)) }, [])
+  const paymentsReady = health?.checkoutReady === true
+  useEffect(() => {
+    let alive = true
+    apiGet('/api/health').catch(() => ({ checkoutReady: false })).then(data => {
+      if (alive) setHealth(data)
+    })
+    return () => { alive = false }
+  }, [])
   const [busy, setBusy] = useState(null) // null | 'once' | variantId
 
   useEffect(() => {
@@ -148,12 +155,15 @@ export default function Checkout() {
     <div className="customer-page checkout-page">
       <Breadcrumbs trail={[{ label: 'Home', to: '/' }, { label: 'Checkout' }]} />
       <h1 className="customer-page-title">Checkout</h1>
-      <p className="checkout-payment-note">
+      {paymentsReady && <p className="checkout-payment-note">
         {testMode
           ? 'Test mode — you pay on Stripe-hosted Checkout (card 4242 4242 4242 4242). No real charges. We never see or store card numbers.'
           : 'You pay on Stripe-hosted Checkout. You will be charged the total shown. We never see or store card numbers.'}
-      </p>
+      </p>}
 
+      {!paymentsReady && <p role="status" className="my-3 text-sm text-[var(--color-muted)]">
+        {health ? 'Payments are temporarily unavailable. Your cart is saved.' : 'Checking payment availability…'}
+      </p>}
       {/* Calm review stepper; payment takes place on Stripe. */}
       <ol className="checkout-steps" aria-label="Checkout steps">
         {['Review order', 'Payment', 'Digital delivery'].map((s, i) => (
@@ -167,7 +177,7 @@ export default function Checkout() {
       {status !== 'authed' && (
         <p className="card mt-4 p-4 text-sm" role="note">
           Checking out as <strong>guest</strong> — no account needed. Digital keys and order receipts are delivered to your contact email.{' '}
-          <span className="text-[var(--color-muted)]">Want order history in one place? <Link to="/login?next=/checkout" className="font-bold text-[var(--color-primary)] hover:underline">Log in</Link> or <Link to="/register?next=/checkout" className="underline text-[var(--color-primary)]">create an account</Link> (optional).</span>
+          {!guestOnly && <span className="text-[var(--color-muted)]">Want order history in one place? <Link to="/login?next=/checkout" className="font-bold text-[var(--color-primary)] hover:underline">Log in</Link> or <Link to="/register?next=/checkout" className="underline text-[var(--color-primary)]">create an account</Link> (optional).</span>}
         </p>
       )}
 
@@ -200,7 +210,7 @@ export default function Checkout() {
                       <p className="text-xs text-[var(--color-muted)]">{l.variant.label} · {l.variant.interval === 'year' ? 'billed yearly' : 'billed monthly'} · genuine recurring billing{testMode ? ' (test mode)' : ''}</p>
                     </div>
                     <span className="font-bold">{formatPrice(l.variant.priceCents)}</span>
-                    <button onClick={() => subscribeOne(l)} disabled={busy !== null || paymentsReady === false} className="btn-primary px-4 py-2.5 text-sm disabled:opacity-50">
+                    <button onClick={() => subscribeOne(l)} disabled={busy !== null || !paymentsReady} className="btn-primary px-4 py-2.5 text-sm disabled:opacity-50">
                       {busy === l.variantId ? 'Starting…' : 'Subscribe separately'}
                     </button>
                   </li>
@@ -251,8 +261,7 @@ export default function Checkout() {
                   <KeyRound size={22} aria-hidden /><div><strong>Check your order for delivery</strong><p>Code-inventory items are available in your order vault after confirmed payment. Follow the redemption instructions for each item.</p></div>
                 </>}
               </div>
-              {paymentsReady === false && <p role="status" className="text-sm text-[var(--color-muted)]">Payments are temporarily unavailable. Please try again later.</p>}
-              <button onClick={payOnce} disabled={busy !== null || paymentsReady === false} className="btn-primary flex w-full items-center justify-center gap-2 px-4 py-3.5 text-sm font-bold disabled:opacity-50">
+              <button onClick={payOnce} disabled={busy !== null || !paymentsReady} className="btn-primary flex w-full items-center justify-center gap-2 px-4 py-3.5 text-sm font-bold disabled:opacity-50">
                 <Lock size={15} aria-hidden /> {busy === 'once' ? 'Starting secure payment…' : `Continue to secure payment · ${formatPrice(shown.total)}`}
               </button>
               

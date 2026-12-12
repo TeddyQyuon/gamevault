@@ -26,7 +26,7 @@ const TRUST = [
   { Icon: Mail, title: 'Email within 1 hour', copy: 'Manual offers, after confirmed payment.' },
   { Icon: Globe2, title: 'Know your region', copy: 'Check compatibility on every listing.' },
   { Icon: CreditCard, title: 'Stripe Checkout', copy: 'Enter payment details directly on Stripe.' },
-  { Icon: LifeBuoy, title: 'Help with your order', copy: 'Contact support with your order number.' },
+  { Icon: LifeBuoy, title: 'Help with your order', copy: 'Keep your order number and private link.' },
 ]
 
 export default function Home() {
@@ -58,15 +58,15 @@ export default function Home() {
       <HeroCarousel products={featured.length ? featured : games.slice(0, 4)} loading={loading} />
       <section className="home-brands" aria-labelledby="home-brands-title">
         <div className="home-brands-heading">
-          <h2 id="home-brands-title">Your favourites, all here.</h2>
+          <h2 id="home-brands-title">Shop by brand</h2>
           <Link to="/subscriptions">
-            Explore services <ArrowRight size={16} aria-hidden />
+            Subscriptions <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
         <div className="home-brand-grid">
           {BRANDS.map((brand) => (
             <Link className="home-brand-tile" key={brand.id} to={brand.to}>
-              <BrandLogo brand={brand.id} size={64} tile decorative />
+              <BrandLogo brand={brand.id} size={36} decorative />
               <span>{brand.label}</span>
             </Link>
           ))}
@@ -74,13 +74,12 @@ export default function Home() {
       </section>
       <ProductSection
         title="Trending games"
-        subtitle="Find your next world to get lost in."
         to="/games"
         products={games}
         loading={loading}
       />
       <ProductSection
-        title="Subscriptions for every day"
+        title="Subscriptions"
         subtitle="Gaming, music, streaming and more. Choose the term that fits."
         to="/subscriptions"
         products={subscriptions}
@@ -104,23 +103,22 @@ export default function Home() {
         </section>
       </Reveal>
       <ProductSection
-        title="Good things, gifted"
+        title="Gift cards"
         subtitle="Digital gift cards for their next favourite thing."
         to="/gift-cards"
         products={gifts}
         loading={loading}
       />
       <ProductSection
-        title="Worth a closer look"
-        subtitle="Offers with a lower listed price than their comparison price."
+        title="Deals"
+        subtitle="Compare discounted editions and plans."
         to="/deals"
         products={deals}
         loading={loading}
       />
       {recent.length > 0 && (
         <ProductSection
-          title="Pick up where you left off"
-          subtitle="Your recently viewed products."
+          title="Recently viewed"
           products={recent}
         />
       )}

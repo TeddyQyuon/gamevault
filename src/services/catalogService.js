@@ -1,6 +1,6 @@
 import { PRODUCTS, findVariant, registerCatalogue } from '../data/products.js'
 import { SUBSCRIPTION_TEMPLATES } from '../data/subscriptionServices.js'
-import { variantInStock } from '../utils/stock.js'
+import { displayOffer, variantInStock } from '../utils/stock.js'
 import { apiGet } from './api.js'
 import { readJSON, writeJSON, KEYS } from '../utils/storage.js'
 
@@ -77,9 +77,9 @@ function normalize(row) {
     category,
     tagline: row.tagline || (row.fulfilment === 'manual' ? 'Email delivery within 1 hour after confirmed payment' : local?.tagline || 'Digital activation code'),
     description: row.description || (row.fulfilment === 'manual' ? 'One-time membership purchase for the term shown. Subscription details and activation instructions are emailed within 1 hour after confirmed payment. Check the supported region and account requirements before ordering.' : local?.description || 'A prepaid digital code. Check its region and redemption requirements before buying.'),
-    platforms: local?.platforms || (row.brand ? [row.brand] : ['PC (Steam)']),
-    genres: local?.genres || [category],
-    regions: (Array.isArray(local?.regions) && local.regions.length) ? local.regions : [row.region || 'Global'],
+    platforms: row.platforms || local?.platforms || (row.brand ? [row.brand] : ['PC (Steam)']),
+    genres: row.genres || local?.genres || [category],
+    regions: row.regions?.length ? row.regions : row.region ? [row.region] : local?.regions || ['Global'],
     features: row.fulfilment === 'manual' ? ['Email delivery within 1 hour after confirmed payment', 'One-time payment for the selected term', 'Eligibility and region stated on this offer'] : local?.features || ['Prepaid activation code', 'One-time payment', 'Redeem with the service provider'],
     redemption: row.fulfilment === 'manual' ? ['Choose your membership term and check the supported region', 'Pay securely and check your order confirmation', 'Receive your subscription details at your checkout email within 1 hour of confirmed payment'] : row.redeemSteps || local?.redemption || ['Complete checkout', 'Open your paid order to view the code', 'Redeem the code with the service provider'],
     regionInfo: local?.regionInfo || `Redeem in: ${row.region || 'the region stated on this listing'}.`,
@@ -125,13 +125,16 @@ export async function getProducts(filters = {}) {
   if (category) list = list.filter((p) => p.category === category)
   if (dealsOnly) list = list.filter((p) => !p.isPreview && p.variants.some((v) => v.compareAtCents > v.priceCents))
   if (q?.trim()) {
-    const needle = q.trim().toLowerCase()
-    list = list.filter((p) => `${p.title} ${p.tagline} ${p.description} ${p.genres.join(' ')}`.toLowerCase().includes(needle))
+    const terms = q.trim().toLowerCase().split(/\s+/)
+    list = list.filter((p) => {
+      const text = [p.title, p.tagline, p.description, ...p.genres, ...p.platforms, ...p.regions, p.category.replaceAll('-', ' ')].join(' ').toLowerCase()
+      return terms.every(term => text.includes(term))
+    })
   }
   if (platforms.length) list = list.filter((p) => p.platforms.some((x) => platforms.includes(x)))
   if (genres.length) list = list.filter((p) => p.genres.some((x) => genres.includes(x)))
   if (regions.length) list = list.filter((p) => p.regions.some((x) => regions.includes(x)))
-  const cheapest = (p) => Math.min(...p.variants.map((v) => v.priceCents))
+  const cheapest = (p) => displayOffer(p)?.priceCents ?? Infinity
   if (maxPrice) list = list.filter((p) => !p.isPreview && cheapest(p) <= maxPrice * 100)
   if (inStockOnly) list = list.filter((p) => p.variants.some(variantInStock))
   switch (sort) {

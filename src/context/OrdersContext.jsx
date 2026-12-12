@@ -1,4 +1,5 @@
 import { createContext, useContext, useCallback, useEffect, useMemo, useState } from 'react'
+import { useSession } from './SessionContext.jsx'
 import { getMySubscriptions, getOrders } from '../services/orderService.js'
 
 const OrdersCtx = createContext(null)
@@ -6,6 +7,7 @@ const OrdersCtx = createContext(null)
 // Thin refresh bus + API-backed reads. Orders, codes and subscriptions live in
 // MySQL and are fetched per user — nothing is seeded or stored locally.
 export function OrdersProvider({ children }) {
+  const { user } = useSession()
   const [ordersVersion, setOrdersVersion] = useState(0)
   const [subs, setSubs] = useState([])
   const [subsStatus, setSubsStatus] = useState('idle')
@@ -24,8 +26,12 @@ export function OrdersProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    refreshSubs()
-  }, [refreshSubs, ordersVersion])
+    if (user) refreshSubs()
+    else {
+      setSubs([])
+      setSubsStatus('idle')
+    }
+  }, [refreshSubs, ordersVersion, user])
 
   const api = useMemo(() => ({
     ordersVersion,

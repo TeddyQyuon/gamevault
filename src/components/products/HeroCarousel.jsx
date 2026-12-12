@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { ArrowRight, Heart, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { useWishlist } from '../../context/WishlistContext.jsx'
+import { displayOffer, variantInStock } from '../../utils/stock.js'
 import Artwork from '../ui/Artwork.jsx'
 import { formatPrice } from '../../utils/format.js'
 import useReducedMotion from '../../hooks/useReducedMotion.js'
 
 export default function HeroCarousel({ products, loading = false }) {
+  const { has, toggle } = useWishlist()
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [hovered, setHovered] = useState(false)
@@ -17,7 +20,7 @@ export default function HeroCarousel({ products, loading = false }) {
   const canRotate = count > 1 && !paused && !hovered && !focused && !reducedMotion
   useEffect(() => {
     if (!canRotate) return undefined
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % count), 6000)
+    const timer = window.setInterval(() => setActive((index) => (index + 1) % count), 8500)
     return () => window.clearInterval(timer)
   }, [canRotate, count])
   const move = (direction) => setActive((index) => (index + direction + count) % count)
@@ -29,25 +32,24 @@ export default function HeroCarousel({ products, loading = false }) {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1)
     touch.current = null
   }
-  if (loading || !selected) {
+  if (loading) return <section className="home-hero home-hero-loading ui-skeleton" aria-label="Loading featured games" aria-busy="true" />
+  if (!selected) {
     return (
       <section className="home-hero home-hero-loading" aria-label="Featured products" aria-busy={loading}>
         <div>
           <p className="eyebrow">Welcome to GameVault</p>
-          <h1>
-            A little more play.
-            <br />A lot more choice.
-          </h1>
+          <h1>Explore GameVault</h1>
           <p>Browse games, memberships and digital gift cards.</p>
           <Link className="btn-primary" to="/games">
             Explore games <ArrowRight size={18} aria-hidden />
           </Link>
         </div>
-        <div className="hero-art-skeleton" aria-hidden />
       </section>
     )
   }
-  const fromPrice = Math.min(...selected.variants.map((variant) => variant.priceCents))
+  const offer = displayOffer(selected)
+  const saved = has(selected.id)
+  const url = `/products/${selected.slug}`
   return (
     <section
       className="home-hero"
@@ -67,79 +69,60 @@ export default function HeroCarousel({ products, loading = false }) {
         touch.current = null
       }}
     >
-      <div
-        key={selected.id}
-        className="home-hero-slide"
-        role="group"
-        aria-roledescription="slide"
-        aria-label={`${(active % count) + 1} of ${count}: ${selected.title}`}
-      >
-        <div className="home-hero-copy">
-          <p className="eyebrow">Featured in the vault</p>
-          <h1>{selected.title}</h1>
-          <p className="home-hero-description">{selected.description}</p>
-          <p className="home-hero-price">
-            <span>From</span> {formatPrice(fromPrice)} <small>SGD</small>
-          </p>
-          <div className="home-hero-actions">
-            <Link className="btn-primary" to={`/products/${selected.slug}`}>
-              Explore this game <ArrowRight size={17} aria-hidden />
-            </Link>
-            <Link className="hero-secondary" to="/games">
-              Browse all games
-            </Link>
-          </div>
-          <p className="home-hero-note">Choose your edition. Check the platform and region.</p>
-        </div>
-        <Link
-          className="home-hero-art"
-          to={`/products/${selected.slug}`}
-          aria-label={`Explore ${selected.title}`}
-        >
-          <Artwork
-            artKey={selected.art}
-            title={selected.title}
-            src={selected.artworkPath}
-            ratio="2/3"
-            eager
-            fit="contain"
-          />
-        </Link>
-      </div>
-      <p className="sr-only" aria-live={canRotate ? 'off' : 'polite'} aria-atomic="true">
-        Featured product {(active % count) + 1} of {count}: {selected.title}
-      </p>
-      {count > 1 && (
-        <div className="home-hero-controls" aria-label="Featured product controls">
-          <div className="home-hero-dots">
-            {products.map((product, index) => (
-              <button
-                key={product.id}
-                className={index === active % count ? 'active' : ''}
-                aria-label={`Show ${product.title}`}
-                aria-pressed={index === active % count}
-                onClick={() => setActive(index)}
-              >
-                <span />
+      <div className="hero-stage">
+        <div className="home-hero-slide" role="group" aria-roledescription="slide"
+          aria-label={`${(active % count) + 1} of ${count}: ${selected.title}`}>
+          <Link className="home-hero-art" key={selected.id} to={url} aria-label={`Explore ${selected.title}`}
+            data-art={selected.art} tabIndex={-1}>
+            <Artwork artKey={selected.art} title={selected.title} src={selected.artworkPath} eager fit="cover" decorative />
+          </Link>
+          <div className="home-hero-copy">
+            <p className="eyebrow">Featured game</p>
+            <h1>{selected.title}</h1>
+            <p className="hero-genres">{selected.genres.join('  ·  ')}</p>
+            <p className="home-hero-description">{selected.description}</p>
+            <div className="home-hero-actions">
+              <Link className="btn-primary" to={url}>
+                View game <ArrowRight size={18} aria-hidden />
+              </Link>
+              <button className="hero-save" onClick={() => toggle(selected.id)} aria-pressed={saved}
+                aria-label={saved ? `Remove ${selected.title} from wishlist` : `Save ${selected.title} to wishlist`}>
+                <Heart size={20} fill={saved ? 'currentColor' : 'none'} aria-hidden />
               </button>
-            ))}
+              <p className="home-hero-price">
+                {!selected.isPreview && variantInStock(offer)
+                  ? <>{selected.variants.length > 1 && <span>From </span>}{formatPrice(offer.priceCents)} <small>SGD</small></>
+                  : 'Unavailable'}
+              </p>
+            </div>
           </div>
+        </div>
+        <p className="sr-only" aria-live={canRotate ? 'off' : 'polite'} aria-atomic="true">
+          Featured product {(active % count) + 1} of {count}: {selected.title}
+        </p>
+        {count > 1 && (
           <div className="home-hero-buttons">
+            <span aria-hidden>{String(active % count + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
             {!reducedMotion && (
-              <button
-                onClick={() => setPaused((value) => !value)}
-                aria-label={paused ? 'Start automatic slides' : 'Pause automatic slides'}
-              >
-                {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
+              <button onClick={() => setPaused(value => !value)}
+                aria-label={paused ? 'Start automatic slides' : 'Pause automatic slides'}>
+                {paused ? <Play size={15} aria-hidden /> : <Pause size={15} aria-hidden />}
               </button>
             )}
-            <button onClick={() => move(-1)} aria-label="Previous featured product">
-              <ChevronLeft size={20} aria-hidden />
-            </button>
-            <button onClick={() => move(1)} aria-label="Next featured product">
-              <ChevronRight size={20} aria-hidden />
-            </button>
+            <button onClick={() => move(-1)} aria-label="Previous featured product"><ChevronLeft size={20} aria-hidden /></button>
+            <button onClick={() => move(1)} aria-label="Next featured product"><ChevronRight size={20} aria-hidden /></button>
           </div>
+        )}
+      </div>
+      {count > 1 && (
+        <div className="hero-picks">
+          {products.map((product, index) => (
+            <button key={product.id} aria-label={`Show ${product.title}`} aria-pressed={index === active % count}
+              onClick={() => setActive(index)}>
+              <Artwork artKey={product.art} title={product.title} src={product.artworkPath} ratio="2/3" decorative />
+              <span><strong>{product.title}</strong><small>{product.genres.slice(0, 2).join(' · ')}</small></span>
+            </button>
+          ))}
         </div>
       )}
     </section>

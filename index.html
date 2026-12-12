@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="GameVault — Digital marketplace for game subscriptions, streaming, memberships and gift cards. Fast email delivery." />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <script>
+      try {
+        if (localStorage.getItem('gv_theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch { /* Storage may be blocked. */ }
+    </script>
     <title>GameVault — Play More. Worry Less.</title>
     <link rel="preload" as="image" href="/assets/storefront/games/elden-ring.jpg" fetchpriority="high" />
     <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />

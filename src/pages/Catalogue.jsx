@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, SearchX, SlidersHorizontal, X } from 'lucide-react'
 import { getProducts, getRecent } from '../services/catalogService.js'
-import { PLATFORMS, GENRES, REGIONS } from '../data/products.js'
 import { ProductCard } from '../components/products/ProductCard.jsx'
 import { Breadcrumbs, Button } from '../components/ui/controls.jsx'
 import { CheckRow, FilterGroup } from '../components/ui/search.jsx'
@@ -33,6 +32,13 @@ const discountFor = (product) =>
 // source of truth so filters, pagination and browser history keep working.
 export default function Catalogue({ category, dealsOnly, title, subtitle }) {
   const [params, setParams] = useSearchParams()
+  const [scope, setScope] = useState([])
+  useEffect(() => {
+    let alive = true
+    getProducts({ category, dealsOnly }).then(list => { if (alive) setScope(list) })
+    return () => { alive = false }
+  }, [category, dealsOnly])
+  const choices = field => [...new Set(scope.flatMap(product => product[field]))].sort()
   const [items, setItems] = useState([])
   const [recent, setRecent] = useState([])
   const [loading, setLoading] = useState(true)
@@ -46,7 +52,7 @@ export default function Catalogue({ category, dealsOnly, title, subtitle }) {
       maxPrice: params.get('max') ? Number(params.get('max')) : null,
       inStockOnly: params.get('stock') === 'in',
       sort: params.get('sort') || 'featured',
-      page: Math.max(1, Number(params.get('page')) || 1),
+      page: Math.max(1, Math.floor(Number(params.get('page')) || 1)),
     }),
     [params],
   )
@@ -144,7 +150,7 @@ export default function Catalogue({ category, dealsOnly, title, subtitle }) {
   const filterPanel = (
     <div className="catalogue-filter-groups">
       <FilterGroup title="Platform">
-        {PLATFORMS.map((platform) => (
+        {choices('platforms').map((platform) => (
           <CheckRow
             key={platform}
             label={platform}
@@ -154,7 +160,7 @@ export default function Catalogue({ category, dealsOnly, title, subtitle }) {
         ))}
       </FilterGroup>
       <FilterGroup title="Genre">
-        {GENRES.map((genre) => (
+        {choices('genres').map((genre) => (
           <CheckRow
             key={genre}
             label={genre}
@@ -164,7 +170,7 @@ export default function Catalogue({ category, dealsOnly, title, subtitle }) {
         ))}
       </FilterGroup>
       <FilterGroup title="Region">
-        {REGIONS.map((region) => (
+        {choices('regions').map((region) => (
           <CheckRow
             key={region}
             label={region}
@@ -298,7 +304,7 @@ export default function Catalogue({ category, dealsOnly, title, subtitle }) {
           {!loading && items.length > 0 && (
             <p className="catalogue-page-count">
               Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, items.length)} of{' '}
-              {items.length} products
+              {items.length} {items.length === 1 ? 'product' : 'products'}
             </p>
           )}
           {totalPages > 1 && (
