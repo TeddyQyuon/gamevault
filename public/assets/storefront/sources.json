@@ -529,5 +529,236 @@
     "file": "/assets/storefront/official/youtube.png",
     "downloadedAt": "2026-11-04",
     "sha256": "1027b1b0517727adb9697155a270744381c3ce9b047b1c8bd8a9389dc7d07a83"
+  },
+  {
+    "file": "/assets/storefront/games/elden-ring-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "9830b36462a2503a31d7b91916c307588ce974a013bb9eeee408d065978149f8"
+  },
+  {
+    "file": "/assets/storefront/games/elden-ring-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "afbd3935fe58eb4b8e616e2db4d75db4ed6116c919f10d3003c8e4f98a0702e2"
+  },
+  {
+    "file": "/assets/storefront/games/cyberpunk-2077-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "66616190fc74829437a2f8fa087a211e25fed7c68e2c494933ca47917b24ba46"
+  },
+  {
+    "file": "/assets/storefront/games/cyberpunk-2077-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "1178493218d0e303217048cee1b4e8c347b22de588bf02f73bccd7b31f4c411a"
+  },
+  {
+    "file": "/assets/storefront/games/grand-theft-auto-v-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "03f26d2a109450b2bc408188512683980de3f4b6b0c768892f51b1ea10c67ee6"
+  },
+  {
+    "file": "/assets/storefront/games/grand-theft-auto-v-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "9777493d0a0dfde348ef669ab6d6c5b9ba8858e689ea9dff50f18995ddd043de"
+  },
+  {
+    "file": "/assets/storefront/games/baldurs-gate-3-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "03432174bad32158a770df933f548544fc02ea907ec9c80fcd288831ff288782"
+  },
+  {
+    "file": "/assets/storefront/games/baldurs-gate-3-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "8086bccb796e53592bccc2ce11b741812957ffc9d32e8808f88e1dde44046ac9"
+  },
+  {
+    "file": "/assets/storefront/games/hogwarts-legacy-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "935b0fc64c1b4fa2ecaf6c2b950873985ae35dc4d37b43206da125f494108417"
+  },
+  {
+    "file": "/assets/storefront/games/hogwarts-legacy-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/990080/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "fedc74f39ed82bcf91a606c138e129d0aaf7d73842af98fb8f57ea01f1a1a6f3"
+  },
+  {
+    "file": "/assets/storefront/games/red-dead-redemption-2-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "3fe866ab1886a601c1c610254bd9659602a756dbd2feea7c7814c5213bf87690"
+  },
+  {
+    "file": "/assets/storefront/games/red-dead-redemption-2-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "1ab7bdb6271b7921a0598878a08a195aa0fe21491ba795700afc91734c552f19"
+  },
+  {
+    "file": "/assets/storefront/games/the-witcher-3-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "083e67ee7c2d4a217325ee5e4b3002a00815e4d89c1a84db67de3b9c22be92a2"
+  },
+  {
+    "file": "/assets/storefront/games/the-witcher-3-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "f5d29d952a10e64afb4c1700497640d4b4fd678437a520b5d48c9b7ef3c3d79f"
+  },
+  {
+    "file": "/assets/storefront/games/sekiro-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "bc3ee3b448119ddc6ee034424e49016da2f347c4f1ee87b2744bc5e0bb54084b"
+  },
+  {
+    "file": "/assets/storefront/games/sekiro-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "ac537ddae54e0622860396b0f96db1bf62a32b3ce152a3026fbe897c2340c768"
+  },
+  {
+    "file": "/assets/storefront/games/hades-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "f3cf48591edba9014c45953e90b81ac298dc7b6e3e339e6a585b906d71c082a5"
+  },
+  {
+    "file": "/assets/storefront/games/hades-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "ea6736326b086f9cae031339eb9d4fba9fd1ee0c11efda8e645143b2c82ca74f"
+  },
+  {
+    "file": "/assets/storefront/games/dead-by-daylight-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/381210/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "3507efd8ed0aca7e1994f87f29a27f0e365244b3b58765c8073647315a6ac266"
+  },
+  {
+    "file": "/assets/storefront/games/dead-by-daylight-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/381210/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "da16c43bebd187c0b587747486850bf60b699faa618982cd7471fbc7796fe225"
+  },
+  {
+    "file": "/assets/storefront/games/helldivers-2-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "6233579b2a4276b761f67b945f8c611a63be1601e8a67ef7ad6f70adf61796ad"
+  },
+  {
+    "file": "/assets/storefront/games/helldivers-2-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "93a2b7a082c101a5812bd6abbab9f5c85f0c0296573b7f5e01b4e1904b54cf05"
+  },
+  {
+    "file": "/assets/storefront/games/black-myth-wukong-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "9f85f71293e6b2462f9242b69343713df1a7121a23310c9b72f98b8a5d58ce6b"
+  },
+  {
+    "file": "/assets/storefront/games/black-myth-wukong-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/2358720/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "3529e64c5d534cf82ef128338b912eb62a9102be74ff1f7e6b2a905d90cbdc99"
+  },
+  {
+    "file": "/assets/storefront/games/resident-evil-4-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "cd837e5779f3aec912189343e0dac4f10a949942ff63e9a5ee8235aaff6ca939"
+  },
+  {
+    "file": "/assets/storefront/games/resident-evil-4-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "e94b1fa413aa731bb10aee8b58acd1444757260493718f8ae84417da021e801f"
+  },
+  {
+    "file": "/assets/storefront/games/doom-eternal-wide.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/782330/library_hero.jpg",
+    "width": 1920,
+    "height": 620,
+    "retrievedAt": "2026-12-12",
+    "sha256": "ac0632ba56612ee4c3079e2d07f0ca36fb9fff8836849b0e52506400ca74d107"
+  },
+  {
+    "file": "/assets/storefront/games/doom-eternal-cover.webp",
+    "source": "https://cdn.cloudflare.steamstatic.com/steam/apps/782330/library_600x900_2x.jpg",
+    "width": 600,
+    "height": 900,
+    "retrievedAt": "2026-12-12",
+    "sha256": "db03b5638721b8a5f1af892a9234d4fd28aa89d32c06e368e57a49fab6c5d0bd"
+  },
+  {
+    "file": "/assets/storefront/official/apple-music.jpg",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fb/67/9a/fb679a0e-0a7d-46e2-9090-d9d990e49011/Placeholder.mill/512x512bb.jpg",
+    "page": "https://apps.apple.com/us/app/apple-music/id1108187390",
+    "downloadedAt": "2026-12-12",
+    "sha256": "2cacd0e3bf8b14f7b6b9f91edf17b431d34898b5189ec6f5c9c5cb3c976c91e9"
   }
 ]

@@ -4,15 +4,22 @@ A digital marketplace for game subscriptions, gift cards and games, built with R
 
 **[Live storefront](https://gamevault-alpha-ten.vercel.app/)**
 
-![GameVault light marketplace showing search, category navigation and product rails](.github/preview.webp)
+![GameVault storefront with featured games, brand shortcuts and product rails](.github/preview.webp)
+
+[Mobile storefront preview](.github/mobile.webp)
 
 ## Features
 
 - Responsive catalogue, autocomplete search, category filters and product details with regional eligibility and delivery terms.
-- Sliding cart, quantity controls and server-validated discount calculations.
+- Edition and gift-card amount selection, sliding cart, quantity controls and server-validated discount calculations.
+- A guest wishlist saved in the browser and a persistent light/dark theme switch.
 - Stripe Checkout, signed webhooks, payment-to-order verification and duplicate-event handling.
 - Protected staff workflows for catalogue publishing, orders and manual email delivery.
 - Self-hosted artwork and fonts, light/dark themes and reduced-motion support.
+
+## Demo and full deployment
+
+The bundled Vercel API supports guest shopping and reports `guestOnly: true` from `/api/health`. Checkout requires a configured Stripe key and valid storefront origin. The demo never asks for account credentials or accepts support tickets. For accounts, order history, staff tools and support requests, use the Express API with MySQL as described below. The frontend can target that API using `VITE_API_BASE`.
 
 ## My contribution
 

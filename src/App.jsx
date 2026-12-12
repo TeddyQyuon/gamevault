@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import Home from './pages/Home.jsx'
 const Catalogue = lazy(() => import('./pages/Catalogue.jsx'))
@@ -41,6 +41,17 @@ function RequireAuth() {
   return <Outlet />
 }
 
+function AccountAccess({ children }) {
+  const { guestOnly, loading } = useSession()
+  if (loading) return <p role="status">Checking account availability…</p>
+  if (!guestOnly) return children
+  return <div className="card mx-auto max-w-lg p-6">
+    <h1 className="page-title">Guest checkout</h1>
+    <p className="my-4">This demo supports guest shopping. Your wishlist and cart stay on this device. Use the private link from checkout to check an order.</p>
+    <Link to="/games" className="btn-primary px-4">Browse games</Link>
+  </div>
+}
+
 export default function App() {
   return (
     <Suspense fallback={<p className="container-shell py-8" role="status">Loading GameVault…</p>}>
@@ -57,12 +68,13 @@ export default function App() {
         <Route path="discord-boost" element={<Navigate to="/products/discord-nitro" replace />} />
         <Route path="nitro" element={<Navigate to="/products/discord-nitro" replace />} />
         <Route path="subscriptions" element={<Subscriptions />} />
+        <Route path="wishlist" element={<WishlistTab />} />
         <Route path="cart" element={<Cart />} />
         <Route path="checkout" element={<Checkout />} />
         <Route path="orders/:orderId/success" element={<OrderSuccess />} />
         <Route path="checkout/cancel" element={<OrderCancel />} />
-        <Route path="login" element={<Login />} />
-        <Route path="register" element={<Register />} />
+        <Route path="login" element={<AccountAccess><Login /></AccountAccess>} />
+        <Route path="register" element={<AccountAccess><Register /></AccountAccess>} />
         <Route element={<RequireAuth />}>
           <Route path="account" element={<Deferred><AccountLayout><Outlet /></AccountLayout></Deferred>}>
             <Route index element={<Dashboard />} />

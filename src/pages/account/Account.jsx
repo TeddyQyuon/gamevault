@@ -319,13 +319,15 @@ export function Library() {
 
 export function WishlistTab() {
   const { ids } = useWishlist()
-  const [products, setProducts] = useState([])
+  const [products, setProducts] = useState(null)
   useEffect(() => { getProducts().then(setProducts) }, [])
+  if (!products) return <p role="status">Loading wishlist…</p>
   const items = products.filter((p) => ids.includes(p.id))
   if (!items.length) return <div className="card p-5"><EmptyState title="Wishlist is empty" hint="Tap the heart on any product to save it here. It persists across visits." action={<Button to="/games">Discover games</Button>} /></div>
   return (
     <div>
-      <h2 className="mb-3 text-xl font-extrabold">Wishlist ({items.length})</h2>
+      <h1 className="page-title">Wishlist ({items.length})</h1>
+      <p className="mb-5 mt-2 text-sm text-[var(--color-muted)]">Saved on this device. Select a heart to remove an item.</p>
       <div className="product-grid account-wishlist-grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
     </div>
   )

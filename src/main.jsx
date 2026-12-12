@@ -3,11 +3,11 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import UpdateNotice from './components/ui/UpdateNotice.jsx'
-import PortfolioDemoBadge from './PortfolioDemoBadge.jsx'
 import './styles/index.css'
 import './styles/header.css'
 import './styles/hero.css'
 import './styles/product-card.css'
+import './styles/studio.css'
 import './styles/customer.css'
 import './styles/footer.css'
 import './styles/motion.css'
@@ -36,7 +36,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         </SessionProvider>
       </ToastProvider>
     </BrowserRouter>
-    <PortfolioDemoBadge />
   </React.StrictMode>,
 )
 

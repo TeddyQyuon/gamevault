@@ -7,6 +7,7 @@ import { apiGet, apiPost, ApiError, getStripeMode } from '../services/api.js'
 const SessionCtx = createContext(null)
 
 export function SessionProvider({ children }) {
+  const [guestOnly, setGuestOnly] = useState(false)
   const [user, setUser] = useState(null)
   const [status, setStatus] = useState('loading') // loading | authed | guest
 
@@ -30,11 +31,20 @@ export function SessionProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    refresh()
+    let alive = true
+    apiGet('/api/health').catch(() => null).then(health => {
+      if (!alive) return
+      if (health?.guestOnly) {
+        setGuestOnly(true)
+        setStatus('guest')
+      } else refresh()
+    })
+    return () => { alive = false }
   }, [refresh])
 
   const api = useMemo(() => ({
     user,
+    guestOnly,
     status,
     loading: status === 'loading',
     // Checkout contact prefill comes from the server profile.
@@ -61,7 +71,7 @@ export function SessionProvider({ children }) {
       setUser(null)
       setStatus('guest')
     },
-  }), [user, status, refresh])
+  }), [user, status, refresh, guestOnly])
 
   return <SessionCtx.Provider value={api}>{children}</SessionCtx.Provider>
 }

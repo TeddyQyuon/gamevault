@@ -47,6 +47,8 @@ export function CartProvider({ children }) {
     add: (variantId, qty = 1, showDrawer = true) => {
       const found = findVariant(variantId)
       if (!ready || !found || !variantInStock(found.variant) || found.product.isPreview) return false
+      const existing = lines.find(line => line.variantId === variantId)?.qty || 0
+      if (existing + qty > variantQuantityLimit(found.variant)) return false
       setLines((prev) => {
         const at = prev.find((l) => l.variantId === variantId)
         const cap = variantQuantityLimit(found.variant)

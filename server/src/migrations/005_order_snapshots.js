@@ -1,5 +1,3 @@
-import { DataTypes } from 'sequelize'
-
 // 005 — order-item snapshots for imagery/history + direct top-up player refs.
 // Snapshots keep historical orders stable when catalogue art changes.
 

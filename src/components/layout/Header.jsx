@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowRight, ChevronDown, Clock3, Menu, ShoppingCart, UserRound, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Clock3, Heart, Moon, Sun, Menu, ShoppingCart, UserRound, X } from 'lucide-react'
 import { useCart } from '../../context/CartContext.jsx'
 import { useSession } from '../../context/SessionContext.jsx'
 import { useFocusTrap } from '../../hooks/useFocusTrap.js'
+import PortfolioDemoBadge from '../../PortfolioDemoBadge.jsx'
+import { useWishlist } from '../../context/WishlistContext.jsx'
 import { SearchBar } from '../ui/search.jsx'
 
 const NAV = [
@@ -16,7 +18,15 @@ const NAV = [
 
 export default function Header() {
   const { count, openCart } = useCart()
-  const { user } = useSession()
+  const { ids } = useWishlist()
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  function switchTheme() {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    setDark(!dark)
+    try { localStorage.setItem('gv_theme', theme) } catch { /* Keep the in-memory preference. */ }
+  }
+  const { user, guestOnly, loading } = useSession()
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const [dropdown, setDropdown] = useState(null)
@@ -67,9 +77,10 @@ export default function Header() {
 
   return (
     <>
-      <div className="store-announcement">
+      <div className="container-shell store-announcement">
+        <PortfolioDemoBadge />
         <Clock3 size={14} aria-hidden="true" />
-        <p>Email delivery within 1 hour <span>after confirmed payment</span></p>
+        <p>SGD <span>· Email delivery within 1 hour on manual offers</span></p>
         <Link to="/support">How delivery works <ArrowRight size={13} aria-hidden="true" /></Link>
       </div>
 
@@ -84,10 +95,18 @@ export default function Header() {
           </Link>
           <div className="store-search"><SearchBar /></div>
           <div className="header-actions">
-            <Link to={user ? '/account' : '/login'} className="header-account" aria-label={user ? 'Your account' : 'Sign in'}>
+            <button type="button" className="header-icon-button theme-toggle" onClick={switchTheme}
+              aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
+              {dark ? <Sun size={20} aria-hidden /> : <Moon size={20} aria-hidden />}
+            </button>
+            <Link className="header-icon-button header-saved" to="/wishlist" aria-label={`Wishlist, ${ids.length} saved`}>
+              <Heart size={21} aria-hidden fill={ids.length ? 'currentColor' : 'none'} />
+              {ids.length > 0 && <b aria-hidden>{ids.length}</b>}
+            </Link>
+            {!guestOnly && !loading && <Link to={user ? '/account' : '/login'} className="header-account" aria-label={user ? 'Your account' : 'Sign in'}>
               <UserRound size={22} aria-hidden="true" />
               <span>{user ? user.name?.split(' ')[0] || 'Account' : 'Sign in'}</span>
-            </Link>
+            </Link>}
             <button type="button" onClick={openCart} className="header-cart" aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
               <ShoppingCart size={23} aria-hidden="true" />
               <span>Cart</span>
@@ -102,6 +121,7 @@ export default function Header() {
             <nav aria-label="Primary" className="store-nav" ref={navRef} onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) setDropdown(null)
             }}>
+              <NavLink to="/" className="store-home-link">Discover</NavLink>
               {NAV.map((item, index) => (
                 <div className="nav-category" key={item.to}>
                   <NavLink to={item.to} className={({ isActive }) => isActive ? 'active' : ''}>{item.label}</NavLink>
@@ -131,14 +151,18 @@ export default function Header() {
               <button type="button" className="header-icon-button" onClick={closeMenu} aria-label="Close navigation menu"><X size={22} aria-hidden="true" /></button>
             </div>
             <nav aria-label="Mobile primary">
+              <Link className="mobile-nav-direct" to="/" onClick={closeMenu}>Discover <ArrowRight size={17} aria-hidden /></Link>
               {NAV.map((item) => (
                 <details className="mobile-nav-category" key={item.to}>
                   <summary>{item.label}<ChevronDown size={18} aria-hidden="true" /></summary>
                   <div>{item.links.map(([to, label]) => <Link to={to} key={to} onClick={closeMenu}>{label}<ArrowRight size={15} aria-hidden="true" /></Link>)}</div>
                 </details>
               ))}
+              <button className="mobile-nav-direct w-full" onClick={switchTheme}>
+                Switch to {dark ? 'light' : 'dark'} theme {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
+              </button>
               <Link className="mobile-nav-direct" to="/support" onClick={closeMenu}>Help & delivery <ArrowRight size={17} aria-hidden="true" /></Link>
-              <Link className="mobile-nav-direct" to={user ? '/account' : '/login'} onClick={closeMenu}>{user ? 'Your account' : 'Sign in to your account'}<UserRound size={18} aria-hidden="true" /></Link>
+              {!guestOnly && !loading && <Link className="mobile-nav-direct" to={user ? '/account' : '/login'} onClick={closeMenu}>{user ? 'Your account' : 'Sign in to your account'}<UserRound size={18} aria-hidden="true" /></Link>}
             </nav>
             <p className="mobile-nav-note"><Clock3 size={18} aria-hidden="true" />Manual offers are emailed within 1 hour after confirmed payment. Check the delivery method on each listing.</p>
           </section>

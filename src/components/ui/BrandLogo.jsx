@@ -8,6 +8,7 @@ export default function BrandLogo({ brand, brandId, name, className = '', size =
   const label = name || entry?.name || 'Brand'
   return (
     <span
+      data-provider={entry?.id}
       className={`brand-logo ${tile ? 'brand-logo--tile' : ''} ${className}`}
       style={{ '--brand-background': entry?.background || 'var(--color-elevated)', '--brand-padding': entry?.padding || '18%', '--brand-size': `${size}px` }}
       role={decorative ? undefined : 'img'}

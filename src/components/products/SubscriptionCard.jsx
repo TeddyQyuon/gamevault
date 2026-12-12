@@ -22,7 +22,7 @@ export default function SubscriptionCard({ plan, period, highlight }) {
 
   return (
     <article className={`subscription-plan-card ${highlight ? 'subscription-plan-card--featured' : ''}`}>
-      <Artwork artKey={plan.art || plan.id} title={plan.name} ratio="16/8" />
+      <Artwork showcase artKey={plan.art || plan.id} title={plan.name} ratio="16/8" />
       <div className="flex flex-1 flex-col p-5">
       
       <h3 className="text-lg font-extrabold">{plan.name}</h3>
