@@ -122,13 +122,6 @@ export function createApp({ cfg, models, sequelize, stripe }) {
   app.post('/api/connect/orders/:id/reverse', ...customer, checkoutLimiter, connect.reverseOrder)
   app.get('/api/connect/orders/:id/transfers', ...customer, connect.orderTransfers)
 
-  // Privileged workstation automation must never be reachable from the
-  // storefront, even by a customer or staff session. Local tooling can import
-  // its controller separately; the public server registers no coder handlers.
-  app.use('/api/coder', (_req, res) => res.status(404).json({
-    error: { code: 'NOT_FOUND', message: 'Coder automation is unavailable on the storefront.' },
-  }))
-
   // Safe 404 + error shape (never leak internals).
   app.use('/api', (_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Unknown API route.' } }))
   app.use((err, _req, res, _next) => {

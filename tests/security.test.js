@@ -1,9 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import coderHandler from '../api/coder/execute.js'
+import { existsSync } from 'node:fs'
 import promoHandler from '../api/promos/validate.js'
 import { createCheckoutHandler } from '../api/checkout/sessions.js'
 import { createOrderHandler } from '../api/orders/[id].js'
+import { storefrontHealth } from '../api/health.js'
 
 function response() {
   return {
@@ -41,18 +42,22 @@ function stripeFixture(overrides = {}) {
   return { stripe, calls }
 }
 
-test('public coder execution is disabled before any provider call', async () => {
-  const previousFetch = globalThis.fetch
-  let calls = 0
-  globalThis.fetch = async () => { calls++; throw new Error('Unexpected provider call') }
-  try {
+test('developer automation endpoints are not deployed with the storefront', () => {
+  assert.equal(existsSync(new URL('../api/coder', import.meta.url)), false)
+})
+
+test('live or unrecognised Stripe keys never open checkout or create a client', async () => {
+  for (const key of ['sk_live_local_stub', 'rk_live_local_stub', 'not-a-stripe-key', '']) {
+    let clients = 0
+    const settings = { ...environment, STRIPE_SECRET_KEY: key }
+    const handler = createCheckoutHandler({ createStripe: () => { clients++; return stripeFixture().stripe }, environment: settings })
     const res = response()
-    await coderHandler({ method: 'POST', body: { task: 'Attempt to spend server quota', model: 'agent' } }, res)
-    assert.equal(res.code, 404)
-    assert.equal(res.data.ok, false)
-    assert.equal(calls, 0)
-    assert.equal(res.headers['Cache-Control'], 'no-store')
-  } finally { globalThis.fetch = previousFetch }
+    await handler({ method: 'POST', body: { items: eligibleCart, contact } }, res)
+    assert.equal(res.code, 503)
+    assert.equal(res.data.error.code, 'PAYMENTS_UNAVAILABLE')
+    assert.equal(clients, 0)
+    assert.equal(storefrontHealth(settings).checkoutReady, false)
+  }
 })
 
 test('direct checkout rejects an ineligible promo before any Stripe call', async () => {
