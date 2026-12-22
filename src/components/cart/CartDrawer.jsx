@@ -32,7 +32,7 @@ export default function CartDrawer() {
           <div><ShoppingBag size={21} aria-hidden /><h2 id="cart-drawer-title">Your cart</h2><span className="cart-count" aria-live="polite">{t.priced.reduce((sum, item) => sum + item.qty, 0)}</span></div>
           <button onClick={closeCart} aria-label="Close cart drawer" className="icon-button"><X size={21} aria-hidden /></button>
         </header>
-        <div className="cart-delivery-note"><Mail size={17} aria-hidden /><span>Manual offers: email delivery within 1 hour after confirmed payment</span></div>
+        <div className="cart-delivery-note"><Mail size={17} aria-hidden /><span>Demo cart: no real payment is taken and nothing is delivered</span></div>
         <div className="cart-panel-body">
           {!ready ? <p role="status" className="cart-loading">Loading your cart…</p> : !t.priced.length ? <div className="cart-empty">
             <ShoppingBag size={42} aria-hidden />

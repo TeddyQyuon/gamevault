@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { Modal } from '../ui/feedback.jsx'
 import { formatPrice } from '../../utils/format.js'
 import { Link } from 'react-router-dom'
-import { Heart, ShoppingCart, Mail, KeyRound, Globe } from 'lucide-react'
+import { Heart, ShoppingCart, KeyRound, Globe } from 'lucide-react'
 import Artwork from '../ui/Artwork.jsx'
 import BrandLogo from '../ui/BrandLogo.jsx'
 import { Price } from '../ui/displays.jsx'
@@ -31,7 +31,6 @@ export function ProductCard({ product }) {
   function quickAdd(variant) {
     if (add(variant.id)) {
       setChoosing(false)
-      notify(`${product.title} · ${variant.label} added`, 'success')
     } else notify('Unable to add this offer. Check availability and cart quantity.', 'error')
   }
 
@@ -60,9 +59,7 @@ export function ProductCard({ product }) {
         <Link className="product-title" to={`/products/${product.slug}`}><h3>{product.title}</h3></Link>
         <p className="product-card-region"><Globe size={12} aria-hidden="true" />{product.regions?.join(' · ') || 'See region details'}</p>
         <p className="product-card-edition">{multiple ? `${product.variants.length} options` : cheap.label}</p>
-        {product.fulfilment === 'manual' ? <span className="product-delivery"><Mail size={13} aria-hidden="true" /> 1h email delivery</span>
-          : product.fulfilment === 'code_inventory' ? <span className="product-delivery"><KeyRound size={13} aria-hidden="true" /> Instant code after payment</span>
-            : <span className="product-delivery product-delivery--neutral"><KeyRound size={13} aria-hidden="true" /> Check delivery details</span>}
+        <span className="product-delivery product-delivery--neutral"><KeyRound size={13} aria-hidden="true" /> Sample listing</span>
         <div className="product-card-price">{multiple && <small>From </small>}<Price cents={cheap.priceCents} compareAt={cheap.compareAtCents} size="sm" showDiscount={false} /></div>
         <div className="product-card-actions">
           <Link to={`/products/${product.slug}`} className="product-buy-button" aria-label={`View ${product.title} offer`}>View offer</Link>

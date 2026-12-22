@@ -80,8 +80,8 @@ export default function Header() {
       <div className="container-shell store-announcement">
         <PortfolioDemoBadge />
         <Clock3 size={14} aria-hidden="true" />
-        <p>SGD <span>· Email delivery within 1 hour on manual offers</span></p>
-        <Link to="/support">How delivery works <ArrowRight size={13} aria-hidden="true" /></Link>
+        <p>SGD <span>· Sample listings, nothing is delivered</span></p>
+        <Link to="/support">How this demo works <ArrowRight size={13} aria-hidden="true" /></Link>
       </div>
 
       <header className={`store-header${scrolled ? ' is-scrolled' : ''}`}>
@@ -164,7 +164,7 @@ export default function Header() {
               <Link className="mobile-nav-direct" to="/support" onClick={closeMenu}>Help & delivery <ArrowRight size={17} aria-hidden="true" /></Link>
               {!guestOnly && !loading && <Link className="mobile-nav-direct" to={user ? '/account' : '/login'} onClick={closeMenu}>{user ? 'Your account' : 'Sign in to your account'}<UserRound size={18} aria-hidden="true" /></Link>}
             </nav>
-            <p className="mobile-nav-note"><Clock3 size={18} aria-hidden="true" />Manual offers are emailed within 1 hour after confirmed payment. Check the delivery method on each listing.</p>
+            <p className="mobile-nav-note"><Clock3 size={18} aria-hidden="true" />Portfolio demo. Listings are samples and nothing is delivered.</p>
           </section>
         </div>
       )}

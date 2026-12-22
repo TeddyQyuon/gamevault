@@ -1,7 +1,7 @@
 import PaymentBrands from '../components/ui/PaymentBrands.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { KeyRound, Lock, Mail, ShieldCheck } from 'lucide-react'
+import { KeyRound, Lock, ShieldCheck } from 'lucide-react'
 import { useCart } from '../context/CartContext.jsx'
 import { useSession } from '../context/SessionContext.jsx'
 import { useToast } from '../context/ToastContext.jsx'
@@ -96,16 +96,21 @@ export default function Checkout() {
     )
   }
 
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
+  const set = (k) => (e) => {
+    const { value } = e.target
+    setForm((f) => ({ ...f, [k]: value }))
+    setErrors((current) => (current[k] ? { ...current, [k]: undefined } : current))
+  }
+
+  // Check a field when the shopper leaves it; clear its error as they fix it.
+  const check = (k) => () => setErrors((e) => ({ ...e, [k]: contactErrors(form)[k] }))
 
   function validateContact() {
-    const e = {}
-    if (!form.firstName.trim()) e.firstName = 'First name is required.'
-    if (!form.lastName.trim()) e.lastName = 'Last name is required.'
-    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) e.email = 'Enter a valid email address.'
-    if (!form.country.trim()) e.country = 'Country is required.'
+    const e = contactErrors(form)
     setErrors(e)
-    return Object.keys(e).length === 0
+    const first = Object.keys(e)[0]
+    if (first) document.getElementById(FIELD_IDS[first])?.focus()
+    return !first
   }
 
   async function applyPromoCode() {
@@ -123,7 +128,7 @@ export default function Checkout() {
 
   async function payOnce() {
     if (busy) return
-    if (!validateContact()) return notify('Please fix the highlighted fields.', 'error')
+    if (!validateContact()) return notify('Check the highlighted fields.', 'error')
     setBusy('once')
     try {
       const { url } = await createOneTimeSession({
@@ -140,7 +145,7 @@ export default function Checkout() {
 
   async function subscribeOne(entry) {
     if (busy) return
-    if (!validateContact()) return notify('Please fix the highlighted fields.', 'error')
+    if (!validateContact()) return notify('Check the highlighted fields.', 'error')
     setBusy(entry.variantId)
     try {
       const { url } = await createSubscriptionSession({ variantId: entry.variantId, contact: form })
@@ -162,11 +167,11 @@ export default function Checkout() {
       </p>}
 
       {!paymentsReady && <p role="status" className="my-3 text-sm text-[var(--color-muted)]">
-        {health ? 'Payments are temporarily unavailable. Your cart is saved.' : 'Checking payment availability…'}
+        {health ? 'Payments are switched off in this portfolio demo, so nothing can be bought. Your cart is saved on this device.' : 'Checking payment availability…'}
       </p>}
       {/* Calm review stepper; payment takes place on Stripe. */}
       <ol className="checkout-steps" aria-label="Checkout steps">
-        {['Review order', 'Payment', 'Digital delivery'].map((s, i) => (
+        {['Review order', 'Test payment', 'Order status'].map((s, i) => (
           <li key={s} className={i === 0 ? 'is-current' : ''} aria-current={i === 0 ? 'step' : undefined}>
             <span className="checkout-step-number">{i + 1}</span>
             {s}
@@ -176,7 +181,7 @@ export default function Checkout() {
 
       {status !== 'authed' && (
         <p className="card mt-4 p-4 text-sm" role="note">
-          Checking out as <strong>guest</strong> — no account needed. Digital keys and order receipts are delivered to your contact email.{' '}
+          Checking out as <strong>guest</strong> — no account needed. Use sample details if you like; nothing is delivered.{' '}
           {!guestOnly && <span className="text-[var(--color-muted)]">Want order history in one place? <Link to="/login?next=/checkout" className="font-bold text-[var(--color-primary)] hover:underline">Log in</Link> or <Link to="/register?next=/checkout" className="underline text-[var(--color-primary)]">create an account</Link> (optional).</span>}
         </p>
       )}
@@ -184,14 +189,14 @@ export default function Checkout() {
       <div className="customer-columns checkout-columns">
         <div className="space-y-4">
           <section className="card p-5" aria-label="Contact details">
-            <h2 className="font-extrabold text-[var(--color-text)]">Contact & Delivery Information</h2>
-            <p className="text-xs text-[var(--color-muted)]">Your digital keys and receipt will be sent to this email address.</p>
+            <h2 className="font-extrabold text-[var(--color-text)]">Contact details</h2>
+            <p className="text-xs text-[var(--color-muted)]">Stripe uses this email for the test receipt.</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <Field label="First Name *" error={errors.firstName} htmlFor="co-first"><input id="co-first" className="input" aria-invalid={!!errors.firstName} value={form.firstName} onChange={set('firstName')} autoComplete="given-name" /></Field>
-              <Field label="Last Name *" error={errors.lastName} htmlFor="co-last"><input id="co-last" className="input" aria-invalid={!!errors.lastName} value={form.lastName} onChange={set('lastName')} autoComplete="family-name" /></Field>
-              <Field label="Email Address *" error={errors.email} htmlFor="co-email"><input id="co-email" type="email" className="input" aria-invalid={!!errors.email} value={form.email} onChange={set('email')} autoComplete="email" /></Field>
+              <Field label="First Name *" error={errors.firstName} htmlFor="co-first"><input id="co-first" className="input" aria-invalid={!!errors.firstName} value={form.firstName} onChange={set('firstName')} onBlur={check('firstName')} autoComplete="given-name" /></Field>
+              <Field label="Last Name *" error={errors.lastName} htmlFor="co-last"><input id="co-last" className="input" aria-invalid={!!errors.lastName} value={form.lastName} onChange={set('lastName')} onBlur={check('lastName')} autoComplete="family-name" /></Field>
+              <Field label="Email Address *" error={errors.email} htmlFor="co-email"><input id="co-email" type="email" className="input" aria-invalid={!!errors.email} value={form.email} onChange={set('email')} onBlur={check('email')} autoComplete="email" /></Field>
               <Field label="Country / Region *" error={errors.country} htmlFor="co-country">
-                <input id="co-country" className="input" value={form.country} onChange={set('country')} autoComplete="country-name" aria-invalid={!!errors.country} maxLength={80} />
+                <input id="co-country" className="input" value={form.country} onChange={set('country')} onBlur={check('country')} autoComplete="country-name" aria-invalid={!!errors.country} maxLength={80} />
               </Field>
             </div>
           </section>
@@ -255,22 +260,18 @@ export default function Checkout() {
                 promoMessage={applied ? `${applied} validated by the server.` : ''}
               />
               <div className="checkout-delivery-note">
-                {oneTime.some(line => line.product.fulfilment === 'manual' || line.variant.fulfilment === 'manual') ? <>
-                  <Mail size={22} aria-hidden /><div><strong>Email delivery within 1 hour</strong><p>Manual offers are emailed within 1 hour after confirmed payment. Code-inventory items, where included, are available in your order vault after confirmation.</p></div>
-                </> : <>
-                  <KeyRound size={22} aria-hidden /><div><strong>Check your order for delivery</strong><p>Code-inventory items are available in your order vault after confirmed payment. Follow the redemption instructions for each item.</p></div>
-                </>}
+                <KeyRound size={22} aria-hidden /><div><strong>Nothing is delivered</strong><p>These are sample listings. A test order shows payment status only.</p></div>
               </div>
               <button onClick={payOnce} disabled={busy !== null || !paymentsReady} className="btn-primary flex w-full items-center justify-center gap-2 px-4 py-3.5 text-sm font-bold disabled:opacity-50">
-                <Lock size={15} aria-hidden /> {busy === 'once' ? 'Starting secure payment…' : `Continue to secure payment · ${formatPrice(shown.total)}`}
+                <Lock size={15} aria-hidden /> {busy === 'once' ? 'Starting secure payment…' : health && !paymentsReady ? 'Payments switched off' : `Continue to secure payment · ${formatPrice(shown.total)}`}
               </button>
               
               <div className="checkout-reassurance"><ShieldCheck size={18} aria-hidden /><p>Your card details are collected by Stripe. GameVault does not see or store your card number.</p></div>
 
               <PaymentBrands />
-              <p className="text-center text-xs text-[var(--color-muted)]">
+              {paymentsReady && <p className="text-center text-xs text-[var(--color-muted)]">
                 Continue to Stripe to choose an available payment method.
-              </p>
+              </p>}
             </>
           )}
           {oneTime.length === 0 && recurring.length > 0 && (
@@ -280,6 +281,17 @@ export default function Checkout() {
       </div>
     </div>
   )
+}
+
+const FIELD_IDS = { firstName: 'co-first', lastName: 'co-last', email: 'co-email', country: 'co-country' }
+
+function contactErrors(form) {
+  const e = {}
+  if (!form.firstName.trim()) e.firstName = 'Enter a first name.'
+  if (!form.lastName.trim()) e.lastName = 'Enter a last name.'
+  if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) e.email = 'Enter an email like name@example.com.'
+  if (!form.country.trim()) e.country = 'Enter a country or region.'
+  return e
 }
 
 function friendly(err) {

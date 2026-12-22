@@ -15,7 +15,7 @@ export default function Footer() {
             <span className="store-brand-wordmark">Game<span>Vault</span></span>
           </Link>
           <p>Games, memberships and digital essentials.<br />Find your next favourite.</p>
-          <div className="footer-delivery"><Clock3 size={18} aria-hidden="true" /><span>Email delivery within 1 hour<br /><small>For manual offers, after confirmed payment.</small></span></div>
+          <div className="footer-delivery"><Clock3 size={18} aria-hidden="true" /><span>Portfolio demo store<br /><small>Listings are samples. Nothing is delivered.</small></span></div>
         </div>
         <nav aria-label="Shop">
           <h2>Explore</h2>
@@ -32,7 +32,7 @@ export default function Footer() {
         <div className="footer-before-buy">
           <h2>Before you buy</h2>
           <p>Check the supported region, membership term, account requirements and delivery method on each listing.</p>
-          <p>Code-inventory offers are delivered to your vault after payment confirmation. Manual offers are emailed within 1 hour.</p>
+          <p>This is a portfolio demo. No real payments are taken and no codes or memberships are delivered.</p>
         </div>
       </div>
       <div className="container-shell footer-bottom">

@@ -2,7 +2,7 @@
   "name": "gamevault",
   "private": true,
   "version": "0.1.0",
-  "description": "GameVault â€” demo digital marketplace for game keys, subscriptions, streaming and gift codes.",
+  "description": "GameVault — demo digital marketplace for game keys, subscriptions, streaming and gift codes.",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -22,7 +22,7 @@ export default function OrderSummary({ priced, subtotal, discount, total, promoM
           </li>
         ))}
       </ul>
-      {priced.some(l => l.product.fulfilment === 'manual') && <p className="mt-3 rounded-lg border p-2 text-xs">Subscription details delivered by email within 1 hour after confirmed payment.</p>}
+      {priced.some(l => l.product.fulfilment === 'manual') && <p className="mt-3 rounded-lg border p-2 text-xs">Sample membership. Nothing is delivered.</p>}
       <dl className="mt-4 space-y-1.5 border-t border-[var(--color-border)] pt-3 text-sm">
         <div className="flex justify-between"><dt className="text-[var(--color-muted)]">Subtotal</dt><dd className="font-semibold">{formatPrice(subtotal)}</dd></div>
         {!!discount && <div className="flex justify-between text-[var(--color-success)]"><dt>Promo discount</dt><dd>−{formatPrice(discount)}</dd></div>}
@@ -31,7 +31,7 @@ export default function OrderSummary({ priced, subtotal, discount, total, promoM
       </dl>
       {promoMessage && <p role="status" className="mt-2 rounded-lg bg-[var(--color-success-soft)] p-2 text-xs text-[var(--color-success)]">{promoMessage}</p>}
       {!compact && (
-        <p className="mt-3 text-xs text-[var(--color-muted)]">{testMode ? 'Test mode — Stripe Checkout shows the server-confirmed total. No real charges.' : 'Stripe Checkout shows the server-confirmed total. You will be charged this amount.'}</p>
+        <p className="mt-3 text-xs text-[var(--color-muted)]">{testMode ? 'Test mode — Stripe Checkout shows the server-confirmed total. No real charges.' : 'Demo total. No payment is taken.'}</p>
       )}
     </section>
   )

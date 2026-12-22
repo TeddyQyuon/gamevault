@@ -70,13 +70,13 @@ export default function OrderSuccess() {
         {testMode && <p className="mt-2 text-sm">Test payment · No real charge</p>}
         <p className="mt-2 text-sm text-[var(--color-muted)]">Order <strong>{order.id}</strong> · {formatPrice(order.totalCents)} {order.currency}</p>
         {manual && <div className="mt-4 rounded-xl border p-4 text-left text-sm">
-          <p className="font-bold">{waiting.length ? 'Your subscription details are on the way' : 'Subscription details emailed'}</p>
-          <p className="mt-2">{waiting.length ? <>We’ll email your subscription details and activation instructions to <strong>{order.contact.email}</strong> within 1 hour after confirmed payment.</> : <>We’ve sent your subscription details to <strong>{order.contact.email}</strong>. Check your inbox and spam folder.</>}</p>
-          {waiting.length > 0 && order.paidAt && <p className="mt-2 text-[var(--color-muted)]">Delivery due by {new Date(new Date(order.paidAt).getTime() + Math.min(...waiting.map(item => item.deliveryWindowMinutes || 60)) * 60000).toLocaleString()}.</p>}
+          <p className="font-bold">{testMode ? 'Test order recorded' : waiting.length ? 'Your subscription details are on the way' : 'Subscription details emailed'}</p>
+          <p className="mt-2">{testMode ? 'This demo confirms the test payment only. No email, code or membership will be sent.' : waiting.length ? <>We’ll email your subscription details and activation instructions to <strong>{order.contact.email}</strong> within 1 hour after confirmed payment.</> : <>We’ve sent your subscription details to <strong>{order.contact.email}</strong>. Check your inbox and spam folder.</>}</p>
+          {!testMode && waiting.length > 0 && order.paidAt && <p className="mt-2 text-[var(--color-muted)]">Delivery due by {new Date(new Date(order.paidAt).getTime() + Math.min(...waiting.map(item => item.deliveryWindowMinutes || 60)) * 60000).toLocaleString()}.</p>}
         </div>}
         <ul className="mt-4 space-y-3 text-left text-sm">{order.items.map(item => <li key={item.id} className="rounded-xl border border-[var(--color-border)] p-3">
           <strong>{item.productTitle}</strong><p className="text-[var(--color-muted)]">{item.variantLabel} × {item.qty}{item.region ? ` · ${item.region}` : ''}</p>
-          {item.fulfilment === 'manual' && <p className="mt-1 text-[var(--color-muted)]">{item.deliveredAt ? `Emailed ${new Date(item.deliveredAt).toLocaleString()}` : 'Awaiting email delivery'}</p>}
+          {item.fulfilment === 'manual' && <p className="mt-1 text-[var(--color-muted)]">{item.deliveredAt ? `Emailed ${new Date(item.deliveredAt).toLocaleString()}` : testMode ? 'Not delivered in this demo' : 'Awaiting email delivery'}</p>}
           {item.allocations && item.allocations.length > 0 ? (
             <div className="mt-3 space-y-2">
               {item.allocations.map((alloc) => (
