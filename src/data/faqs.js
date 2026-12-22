@@ -1,12 +1,9 @@
-﻿export const FAQS = [
-  { q: 'How will I receive my subscription?', a: 'After payment is confirmed, we email your subscription details and activation instructions to the email address entered at checkout. Delivery is within 1 hour after confirmed payment. Your order page shows the delivery status.' },
-  { q: 'Where are my subscription details?', a: 'Check the inbox and spam folder for your checkout email address. The order page shows whether your email delivery is pending or delivered. Keep your order number when asking for help.' },
-  { q: 'Will GameVault charge me every month?', a: 'Membership offers use a one-time payment for the term shown. They do not create a recurring GameVault charge. Follow the provider account settings and renewal terms in your activation instructions.' },
-  { q: 'Can I buy from another country?', a: 'Check the supported countries and account requirements on the offer before paying. The checkout country field does not change which countries the membership supports.' },
-  { q: 'How do I activate my membership?', a: 'Follow the instructions in your delivery email. Depending on the offer, these may describe account access, an existing-account upgrade, or activation with a code. Check the account requirements before buying.' },
-  { q: 'What if my email delivery is late?', a: 'Check your order status and spam folder. If more than 1 hour has passed since confirmed payment, keep your order number and contact the seller. Do not place another order to retry delivery.' },
-  { q: 'Which payment methods are available?', a: 'Available payment methods are shown in Stripe Checkout. All store prices are in SGD. Checkout explicitly identifies test payments when the store is using Stripe test mode.' },
-  { q: 'What happens if payment is still pending?', a: 'Email delivery starts after confirmed payment. Some payment methods take longer to confirm. Refresh your order status before paying again.' },
-  { q: 'Why is an offer unavailable?', a: 'The seller can pause an email-delivered offer when it cannot be fulfilled. These subscriptions do not depend on stored code stock. Activation-code inventory offers remain available only while codes are in stock.' },
-  { q: 'Where are activation codes for code-inventory offers?', a: 'For offers explicitly sold as activation codes, your code appears in the paid order and Account > Library after allocation. Email-delivered memberships are tracked in your orders and delivered to your checkout email.' },
+export const FAQS = [
+  { q: 'Is GameVault a real store?', a: 'No. It is a portfolio demo. Listings, prices and stock are samples, no real payment is taken and nothing is delivered.' },
+  { q: 'Can I try the checkout?', a: 'You can fill a cart, apply the promo code and review an order. Payment opens only when the store runs in Stripe test mode, which uses test cards and makes no real charge.' },
+  { q: 'Will I receive a code or membership?', a: 'No. An order placed in test mode shows how the store tracks payment, but no code, account or membership is sent.' },
+  { q: 'How would region checks work?', a: 'Each listing states the supported region and platform. Checkout repeats both, so a shopper can confirm them before paying.' },
+  { q: 'What happens if payment is still pending?', a: 'The order page keeps checking with Stripe and shows the payment as pending until Stripe confirms it. Refresh the order status before starting another payment.' },
+  { q: 'Where are my cart and wishlist kept?', a: 'They stay in this browser on this device. Clearing site data removes them.' },
+  { q: 'Are the brands connected to GameVault?', a: 'No. Product names and logos belong to their owners and appear only to illustrate a digital marketplace.' },
 ]

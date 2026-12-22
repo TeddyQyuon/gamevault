@@ -85,8 +85,8 @@ export default function ProductDetails() {
   const showLimit = () => notify(`Check your cart. The limit is ${maxQty} for this option.`, 'error')
   const doAdd = () => {
     if (out) return
-    if (add(variant.id, qty)) notify(`${product.title} (${variant.label}) × ${qty} added`, 'success')
-    else showLimit()
+    // The cart drawer opens with the new item, so no extra message is needed.
+    if (!add(variant.id, qty)) showLimit()
   }
   const buyNow = () => {
     if (out) return
@@ -98,16 +98,16 @@ export default function ProductDetails() {
   const manual = fulfilment === 'manual'
   const coded = fulfilment === 'code_inventory'
   const DeliveryIcon = manual ? Mail : coded ? KeyRound : Clock3
-  const deliveryTitle = manual ? 'Email delivery within 1 hour' : coded ? 'Instant code delivery' : 'Digital delivery'
+  const deliveryTitle = 'Sample listing'
   const deliveryCopy = manual
-    ? 'Your subscription details and activation instructions are emailed within 1 hour after confirmed payment.'
+    ? 'This membership is a sample. No real payment is taken and nothing is delivered.'
     : coded
-      ? 'Your activation code is available in your order vault after confirmed payment.'
-      : 'Check the redemption instructions and supported region for this offer before purchasing.'
+      ? 'This code is a sample. No real payment is taken and nothing is delivered.'
+      : 'This is a portfolio demo. No real payment is taken and nothing is delivered.'
   const platforms = platformBrandsFor(product)
   const banner = brandFor(product)?.hero
   const isGame = product.category === 'games'
-  const redeemSteps = product.redemption.map(step => coded ? step : step.replace(/instantly/gi, 'after confirmed payment'))
+  const redeemSteps = product.redemption.map(step => coded ? step : step)
 
   return (
     <div className="product-page">

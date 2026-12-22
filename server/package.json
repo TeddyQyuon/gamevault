@@ -2,7 +2,7 @@
   "name": "gamevault-server",
   "private": true,
   "version": "0.1.0",
-  "description": "GameVault Express API â€” auth, catalogue, Stripe Checkout (test mode), webhooks, fulfilment.",
+  "description": "GameVault Express API — auth, catalogue, Stripe Checkout (test mode), webhooks, fulfilment.",
   "type": "module",
   "scripts": {
     "dev": "node --watch src/index.js",

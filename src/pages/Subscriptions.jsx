@@ -98,7 +98,7 @@ export default function Subscriptions() {
         </p>
         <p>
           <Mail size={18} aria-hidden />
-          <span>Manual offers emailed within 1 hour</span>
+          <span>Sample listings, nothing is delivered</span>
         </p>
         <p>
           <Globe2 size={18} aria-hidden />
@@ -235,12 +235,12 @@ export default function Subscriptions() {
             {
               Icon: ShieldCheck,
               title: 'Complete checkout',
-              copy: 'Review your order and make a one-time payment through Stripe Checkout.',
+              copy: 'Review your order. Stripe Checkout opens only in test mode.',
             },
             {
               Icon: Mail,
               title: 'Follow the delivery details',
-              copy: 'Manual offers arrive by email within 1 hour after confirmed payment. Allocated inventory codes appear in your order.',
+              copy: 'The order page tracks payment status. This demo delivers no codes or memberships.',
             },
           ].map(({ Icon, title, copy }, index) => (
             <article key={title}>

@@ -23,7 +23,7 @@ const BRANDS = [
   { id: 'googleplay', label: 'Google Play', to: '/gift-cards?q=Google+Play' },
 ]
 const TRUST = [
-  { Icon: Mail, title: 'Email within 1 hour', copy: 'Manual offers, after confirmed payment.' },
+  { Icon: Mail, title: 'Safe to explore', copy: 'Demo store. No real payments are taken.' },
   { Icon: Globe2, title: 'Know your region', copy: 'Check compatibility on every listing.' },
   { Icon: CreditCard, title: 'Stripe Checkout', copy: 'Enter payment details directly on Stripe.' },
   { Icon: LifeBuoy, title: 'Help with your order', copy: 'Keep your order number and private link.' },

@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import { Toasts } from '../ui/feedback.jsx'
 import CartDrawer from '../cart/CartDrawer.jsx'
+import { pageTitle } from '../../utils/pageTitle.js'
 
 export default function Layout() {
   const { pathname, search, hash } = useLocation()
@@ -22,6 +23,7 @@ export default function Layout() {
     window.scrollTo({ top: 0, behavior: 'instant' })
     document.getElementById('main')?.focus({ preventScroll: true })
   }, [pathname, page, hash, navigation])
+  useEffect(() => { document.title = pageTitle(pathname) }, [pathname])
   const home = pathname === '/'
   const calm = pathname.startsWith('/checkout') || pathname.startsWith('/orders')
   return (
