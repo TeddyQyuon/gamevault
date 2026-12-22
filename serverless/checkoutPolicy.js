@@ -23,6 +23,15 @@ export function priceCheckout(items) {
   return [...lines.values()]
 }
 
+// This deployment has no webhook, order store or fulfilment, so a real payment
+// could never be recorded or delivered. Only Stripe test keys may open checkout;
+// live sales belong on the Express API, which has those safeguards.
+export function stripeKeyMode(environment = process.env) {
+  const key = environment.STRIPE_SECRET_KEY || ''
+  if (/^[sr]k_test_.+/.test(key)) return 'test-mode'
+  return /^[sr]k_live_.+/.test(key) ? 'live' : 'unconfigured'
+}
+
 // These are deployment settings, never request Origin/Host/Referer values.
 export function checkoutOrigin(environment = process.env) {
   const value = environment.CHECKOUT_PUBLIC_URL || environment.CLIENT_URL || 'https://gamevault-alpha-ten.vercel.app'

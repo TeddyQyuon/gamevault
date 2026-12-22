@@ -2,7 +2,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'fs'
 import path from 'path'
-import { REPOSITORIES } from '../server/src/controllers/coderController.js'
 
 test('PWA manifest: the linked manifest describes the current GameVault storefront', () => {
   const manifests = ['public/manifest.webmanifest']
@@ -77,80 +76,4 @@ test('HTML: index.html contains PWA meta tags and manifest link', () => {
   assert.match(html, /name="apple-mobile-web-app-capable"/)
   assert.match(html, /name="mobile-web-app-capable"/)
   assert.match(html, /viewport-fit=cover/)
-})
-
-test('Local tooling presets define absolute paths and the intended repositories without requiring an owner workstation', () => {
-  const expected = {
-    gamevault: 'TeddyQyuon/gamevault',
-    portfolio: 'TeddyQyuon/TeddyQyuonPortfolio',
-    meterwise: 'TeddyQyuon/meterwise',
-  }
-  for (const [key, slug] of Object.entries(expected)) {
-    assert.equal(REPOSITORIES[key].key, key)
-    assert.equal(REPOSITORIES[key].githubRepo, slug)
-    assert.ok(path.isAbsolute(REPOSITORIES[key].path))
-    assert.equal(typeof REPOSITORIES[key].testCmd, 'string')
-  }
-})
-
-import githubDispatchHandler from '../api/coder/github-dispatch.js'
-
-test('GitHub repository configuration: TeddyQyuon mappings verified and zero wai-yan-hein references', () => {
-  const mobileCoderCode = fs.readFileSync(path.resolve('src/pages/MobileCoder.jsx'), 'utf8')
-  assert.equal(mobileCoderCode.includes('wai-yan-hein'), false, 'MobileCoder.jsx has zero wai-yan-hein occurrences')
-  assert.ok(mobileCoderCode.includes('TeddyQyuon/gamevault'), 'MobileCoder.jsx references TeddyQyuon/gamevault')
-  assert.ok(mobileCoderCode.includes('TeddyQyuon/TeddyQyuonPortfolio'), 'MobileCoder.jsx references TeddyQyuon/TeddyQyuonPortfolio')
-  assert.ok(mobileCoderCode.includes('TeddyQyuon/meterwise'), 'MobileCoder.jsx references TeddyQyuon/meterwise')
-
-  const dispatchCode = fs.readFileSync(path.resolve('api/coder/github-dispatch.js'), 'utf8')
-  assert.equal(dispatchCode.includes('wai-yan-hein'), false, 'github-dispatch.js has zero wai-yan-hein occurrences')
-  assert.ok(dispatchCode.includes('TeddyQyuon/gamevault'), 'github-dispatch.js references TeddyQyuon/gamevault')
-})
-
-test('api/coder/github-dispatch handler generates verified TeddyQyuon issue URLs', async () => {
-  const createMockRes = () => {
-    let statusCode = 200
-    let sentData = null
-    return {
-      setHeader: () => {},
-      status: (code) => {
-        statusCode = code
-        return {
-          json: (data) => {
-            sentData = data
-            return data
-          }
-        }
-      },
-      json: (data) => {
-        sentData = data
-        return data
-      },
-      getData: () => sentData,
-      getCode: () => statusCode
-    }
-  }
-
-  // 1. GameVault default
-  const res1 = createMockRes()
-  await githubDispatchHandler({ method: 'POST', body: { repoKey: 'gamevault' } }, res1)
-  assert.equal(res1.getCode(), 200)
-  assert.match(res1.getData().mobileIssueUrl, /github\.com\/TeddyQyuon\/gamevault\/issues\/new/)
-
-  // 2. MeterWise uppercase
-  const res2 = createMockRes()
-  await githubDispatchHandler({ method: 'POST', body: { repoKey: 'METERWISE' } }, res2)
-  assert.equal(res2.getCode(), 200)
-  assert.match(res2.getData().mobileIssueUrl, /github\.com\/TeddyQyuon\/meterwise\/issues\/new/)
-
-  // 3. Portfolio
-  const res3 = createMockRes()
-  await githubDispatchHandler({ method: 'POST', body: { repoKey: 'portfolio' } }, res3)
-  assert.equal(res3.getCode(), 200)
-  assert.match(res3.getData().mobileIssueUrl, /github\.com\/TeddyQyuon\/TeddyQyuonPortfolio\/issues\/new/)
-
-  // 4. Method not allowed
-  const res4 = createMockRes()
-  await githubDispatchHandler({ method: 'GET' }, res4)
-  assert.equal(res4.getCode(), 405)
 })

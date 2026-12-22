@@ -19,7 +19,7 @@ A digital marketplace for game subscriptions, gift cards and games, built with R
 
 ## Demo and full deployment
 
-The bundled Vercel API supports guest shopping and reports `guestOnly: true` from `/api/health`. Checkout requires a configured Stripe key and valid storefront origin. The demo never asks for account credentials or accepts support tickets. For accounts, order history, staff tools and support requests, use the Express API with MySQL as described below. The frontend can target that API using `VITE_API_BASE`.
+The bundled Vercel API supports guest shopping and reports `guestOnly: true` from `/api/health`. Its checkout is test-mode only: it opens for a Stripe test key and refuses live keys, because this API has no webhook, order store or delivery workflow. It also needs a valid storefront origin. The demo never asks for account credentials or accepts support tickets. For accounts, order history, staff tools and support requests, use the Express API with MySQL as described below. The frontend can target that API using `VITE_API_BASE`.
 
 ## My contribution
 
@@ -65,7 +65,7 @@ The optional live MySQL integration suite needs its dedicated test configuration
 
 ## Operations and limits
 
-Catalogue listings, availability, supplier authority and delivery terms require review before accepting payments. Staff compose and send fulfilment emails themselves; marking an order delivered records the action. Public coder execution routes are disabled.
+Catalogue listings, availability, supplier authority and delivery terms require review before accepting payments. Staff compose and send fulfilment emails themselves; marking an order delivered records the action.
 
 - [Go-live requirements](docs/GO_LIVE.md)
 - [Manual email delivery](docs/MANUAL_DELIVERY.md)

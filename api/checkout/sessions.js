@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import Stripe from 'stripe'
-import { priceCheckout, checkoutOrigin } from '../../serverless/checkoutPolicy.js'
+import { priceCheckout, checkoutOrigin, stripeKeyMode } from '../../serverless/checkoutPolicy.js'
 import { applyPromo, DEMO_PROMO } from '../../src/services/promoPolicy.js'
 
 export function createCheckoutHandler({ createStripe = key => new Stripe(key), environment = process.env } = {}) {
@@ -10,7 +10,7 @@ export function createCheckoutHandler({ createStripe = key => new Stripe(key), e
       res.setHeader('Allow', 'POST')
       return res.status(405).json({ error: { code: 'METHOD_NOT_ALLOWED', message: 'Method not allowed.' } })
     }
-    if (!environment.STRIPE_SECRET_KEY) {
+    if (stripeKeyMode(environment) !== 'test-mode') {
       return res.status(503).json({ error: { code: 'PAYMENTS_UNAVAILABLE', message: 'Secure payments are temporarily unavailable.' } })
     }
     let origin
